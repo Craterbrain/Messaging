@@ -63,6 +63,9 @@ internal interface ConversationDraftDelegate : ConversationScreenDelegate<Conver
 
     fun onMessageTextChanged(messageText: String, messageTextRevision: Int)
 
+    /** PlaitOS: see [ConversationDraftEditorDelegate.appendMessageText]. */
+    fun appendMessageText(text: String)
+
     fun onSubjectTextChanged(subjectText: String)
 
     fun showSubjectDialog()
@@ -102,6 +105,8 @@ internal interface ConversationDraftDelegate : ConversationScreenDelegate<Conver
         contentUri: String,
         captionText: String,
     )
+
+    fun scheduleSend(context: android.content.Context, at: Long) {}
 
     fun onSendClick()
 
@@ -169,6 +174,10 @@ internal class ConversationDraftDelegateImpl @Inject constructor(
             scope = scope,
             conversationIdFlow = conversationIdFlow,
         )
+    }
+
+    override fun appendMessageText(text: String) {
+        conversationDraftEditorDelegate.appendMessageText(text = text)
     }
 
     override fun onMessageTextChanged(messageText: String, messageTextRevision: Int) {
@@ -279,6 +288,39 @@ internal class ConversationDraftDelegateImpl @Inject constructor(
             contentUri = contentUri,
             captionText = captionText,
         )
+    }
+
+    override fun scheduleSend(context: android.content.Context, at: Long) {
+        val scope = boundScope ?: return
+        val request = conversationDraftEditorDelegate.createSendRequestOrNull()
+        if (request == null || request.draft.attachments.isNotEmpty()) {
+            emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_text_only))
+            return
+        }
+        if (checkConversationActionRequirements() != ConversationActionRequirementsResult.Ready) {
+            emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_unavailable))
+            return
+        }
+        if (!conversationDraftEditorDelegate.markSendingForSendRequest(request)) return
+        val app = context.applicationContext
+        scope.launch {
+            try {
+                withContext(kotlinx.coroutines.NonCancellable + kotlinx.coroutines.Dispatchers.IO) {
+                    com.android.messaging.plait.schedule.ScheduledSend.add(
+                        app, request.conversationId.value, request.draft.messageText, request.draft.subjectText,
+                        at, request.draft.selfParticipantId?.value,
+                    )
+                }
+                conversationDraftEditorDelegate.clearConversationDraftAfterSend(request)
+                emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_saved))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: RuntimeException) {
+                emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_failed))
+            } finally {
+                conversationDraftEditorDelegate.markConversationDraftAsIdle(request.conversationId)
+            }
+        }
     }
 
     override fun onSendClick() {

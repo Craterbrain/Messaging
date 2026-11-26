@@ -113,6 +113,9 @@ internal interface ConversationScreenModel :
     fun onSimSelected(selfParticipantId: ParticipantId)
 
     fun onMessageTextChanged(text: String, textRevision: Int)
+
+    /** PlaitOS: adds [text] to the message being written (a location, a note). */
+    fun onAppendMessageText(text: String)
     fun tryStartAddingAttachment(): Boolean
     fun onAudioRecordingStart(isLocked: Boolean)
     fun onAudioRecordingLock(): Boolean
@@ -123,6 +126,7 @@ internal interface ConversationScreenModel :
         captionText: String,
     )
 
+    fun onScheduleSend(context: android.content.Context, at: Long) {}
     fun onSendClick()
     fun dismissAttachmentLimitWarning()
     fun sendAnywayAfterAttachmentLimitWarning()
@@ -622,6 +626,10 @@ internal class ConversationViewModel @Inject constructor(
         )
     }
 
+    override fun onAppendMessageText(text: String) {
+        conversationDraftDelegate.appendMessageText(text = text)
+    }
+
     override fun onMessageTextChanged(text: String, textRevision: Int) {
         conversationDraftDelegate.onMessageTextChanged(
             messageText = text,
@@ -683,6 +691,10 @@ internal class ConversationViewModel @Inject constructor(
             contentUri = contentUri,
             captionText = captionText,
         )
+    }
+
+    override fun onScheduleSend(context: android.content.Context, at: Long) {
+        conversationDraftDelegate.scheduleSend(context, at)
     }
 
     override fun onSendClick() {

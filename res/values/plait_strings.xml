@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PlaitOS: the attach sheet (PlaitOS unified look). English only for now. -->
+<resources>
+    <string name="plait_attach_gallery">Gallery</string>
+    <string name="plait_attach_camera">Camera</string>
+    <string name="plait_attach_gifs">GIFs</string>
+    <string name="plait_attach_stickers">Stickers</string>
+    <string name="plait_attach_files">Files</string>
+    <string name="plait_attach_location">Location</string>
+    <string name="plait_attach_notes">Notes</string>
+    <string name="plait_attach_location_failed">Couldn\'t get your location. Turn on location and try again.</string>
+    <string name="plait_attach_location_denied">Location permission is needed to send your location.</string>
+    <string name="plait_attach_note_failed">Couldn\'t read that note.</string>
+    <string name="plait_schedule_title">Schedule send</string>
+    <string name="plait_schedule_text_only">Write a message without attachments to schedule it.</string>
+    <string name="plait_schedule_unavailable">Set Messages as the default SMS app and check your SIM before scheduling.</string>
+    <string name="plait_schedule_saved">Message scheduled</string>
+    <string name="plait_schedule_failed">Could not schedule the message</string>
+    <string name="plait_schedule_choose">Choose date and time</string>
+    <string name="plait_schedule_pending">Scheduled messages</string>
+    <string name="plait_schedule_retry">Retry</string>
+    <string name="plait_schedule_retry_status">Sending could not be confirmed. Check the conversation before retrying.</string>
+    <string name="plait_schedule_remove">Remove</string>
+    <string name="plait_schedule_future">Choose a time in the future.</string>
+    <string name="plait_attach_camera_failed">Could not open the camera</string>
+    <string name="plait_selfie_gif">Selfie GIF</string>
+    <string name="plait_selfie_record">Capture GIF</string>
+    <string name="plait_selfie_recording">Capturing…</string>
+    <string name="plait_selfie_failed">Could not make a selfie GIF for MMS</string>
+    <string name="plait_sticker_empty">Choose a folder containing PNG, WebP, or GIF stickers.</string>
+    <string name="plait_sticker_unavailable">The sticker folder could not be opened.</string>
+    <string name="plait_sticker_select_folder">Choose sticker folder</string>
+    <string name="plait_sticker_select_file">Choose image file</string>
+    <string name="plait_gif_recent">Recent GIFs</string>
+    <string name="plait_gif_local">Choose GIF from device</string>
+    <string name="plait_gif_external_detail">Search on GIPHY in your browser, then save a GIF to attach it here.</string>
+    <string name="plait_gif_external">Open GIPHY</string>
+    <string name="plait_schedule_next">Scheduled for %1$s</string>
+</resources>

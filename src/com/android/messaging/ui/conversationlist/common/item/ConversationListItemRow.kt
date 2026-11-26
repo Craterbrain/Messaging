@@ -33,6 +33,7 @@ import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversationlist.model.ConversationListMessageStatus
 import com.android.messaging.ui.common.components.TwoLineListItem
+import com.android.messaging.ui.common.components.LocalIsListDetailPane
 import com.android.messaging.ui.conversationlist.common.pane.listPaneHighlightedItemColor
 import com.android.messaging.ui.conversationlist.common.support.conversationListItemTestTag
 import com.android.messaging.ui.conversationlist.common.support.previewConversationListItem
@@ -48,6 +49,7 @@ internal fun ConversationListItemRow(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     isSelectionMode: Boolean = false,
+    shape: androidx.compose.ui.graphics.Shape? = null,
     onAvatarMessageClick: () -> Unit = {},
     onAvatarCallClick: (() -> Unit)? = null,
     onAvatarContactClick: (() -> Unit)? = null,
@@ -74,6 +76,7 @@ internal fun ConversationListItemRow(
         ),
         onLongClick = onLongClick,
         color = itemContainerColor(item),
+        shape = shape ?: androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
         contentDescription = conversationListItemContentDescription(item),
         keepLeadingContentAccessible = true,
         subtitleContent = {
@@ -248,8 +251,9 @@ private fun itemContainerColor(item: ConversationListItemUiModel): Color {
     val isHighlighted = item.isSelected || item.isOpened
 
     return when {
-        isHighlighted -> listPaneHighlightedItemColor()
-        else -> MaterialTheme.colorScheme.background
+        isHighlighted && LocalIsListDetailPane.current -> listPaneHighlightedItemColor()
+        isHighlighted -> MaterialTheme.colorScheme.surfaceContainerHighest
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
 }
 

@@ -502,7 +502,7 @@ private fun StartChatFab(
 
 @PreviewLightDark
 @Composable
-private fun ConversationListScaffoldItemsPreview() {
+internal fun ConversationListScaffoldItemsPreview() {
     MessagingPreviewTheme {
         ConversationListScaffold(
             uiState = State(

@@ -61,8 +61,8 @@ android {
     namespace = "com.android.messaging"
 
     defaultConfig {
-        versionCode = 20000000 + 19
-        versionName = "19"
+        versionCode = 20000019
+        versionName = "18-plait.1"  // PlaitOS: upstream 18 plus the unified look and attach sheet
         minSdk = 36
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -130,6 +130,15 @@ android {
     }
 
     buildTypes {
+        create("screenshot") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".screenshot"
+            matchingFallbacks += listOf("debug")
+            enableUnitTestCoverage = false
+            enableAndroidTestCoverage = false
+            resValue("string", "app_name", "Messaging (Screenshot)")
+        }
+
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true

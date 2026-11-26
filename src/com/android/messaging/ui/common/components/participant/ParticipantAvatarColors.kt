@@ -2,13 +2,10 @@ package com.android.messaging.ui.common.components.participant
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private const val DARK_THEME_LUMINANCE_THRESHOLD = 0.5f
 private const val FULL_HUE_CIRCLE_DEGREES = 360f
 private const val HUE_SEGMENT_DEGREES = 60f
 private const val GOLDEN_ANGLE_DEGREES = 137.508f
@@ -37,7 +34,6 @@ internal fun resolvedFallbackColors(
     isSelected: Boolean,
 ): ParticipantAvatarFallbackColors {
     val colorScheme = MaterialTheme.colorScheme
-    val isDarkTheme = colorScheme.background.luminance() < DARK_THEME_LUMINANCE_THRESHOLD
 
     return when {
         isSelected -> ParticipantAvatarFallbackColors(
@@ -50,14 +46,22 @@ internal fun resolvedFallbackColors(
             content = colorScheme.onPrimaryContainer,
         )
 
-        else -> remember(colorSeedCode, isDarkTheme) {
-            participantAvatarFallbackColors(
-                colorSeedCode = colorSeedCode,
-                isDarkTheme = isDarkTheme,
-            )
+        // PlaitOS: on screen, people get one of the three avatar tones every PlaitOS app uses (plait-design
+        // PlaitAvatar): primary, secondary or tertiary container, chosen by the stable seed, never a random hue.
+        // Notification bitmaps, drawn without a theme, still use participantAvatarFallbackColors.
+        else -> when (participantAvatarToneIndex(colorSeedCode = colorSeedCode)) {
+            0 -> ParticipantAvatarFallbackColors(colorScheme.primaryContainer, colorScheme.onPrimaryContainer)
+            1 -> ParticipantAvatarFallbackColors(colorScheme.secondaryContainer, colorScheme.onSecondaryContainer)
+            else -> ParticipantAvatarFallbackColors(colorScheme.tertiaryContainer, colorScheme.onTertiaryContainer)
         }
     }
 }
+
+/** PlaitOS: which of the three avatar tones a seed gets (0, 1 or 2); the same person always the same one. */
+internal fun participantAvatarToneIndex(colorSeedCode: String): Int =
+    (colorSeedCode.stableHashCode() and Int.MAX_VALUE) % AVATAR_TONE_COUNT
+
+private const val AVATAR_TONE_COUNT = 3
 
 internal fun participantAvatarFallbackColors(
     colorSeedCode: String,

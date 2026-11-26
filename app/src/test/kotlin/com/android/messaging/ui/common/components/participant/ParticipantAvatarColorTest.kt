@@ -63,4 +63,13 @@ class ParticipantAvatarColorTest {
         assertNotEquals(light.background, dark.background)
         assertNotEquals(light.content, dark.content)
     }
+
+    @Test
+    fun participantAvatarToneIndex_isStableAndOneOfThree() {
+        val seeds = (0 until 200).map { "+1555010${it.toString().padStart(4, '0')}" }
+        val tones = seeds.map(::participantAvatarToneIndex)
+        org.junit.Assert.assertTrue(tones.all { it in 0..2 })
+        org.junit.Assert.assertEquals(tones, seeds.map(::participantAvatarToneIndex))
+        org.junit.Assert.assertEquals("all three tones are used", setOf(0, 1, 2), tones.toSet())
+    }
 }
