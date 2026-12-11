@@ -47,5 +47,7 @@ dependencies {
         implementation("androidx.navigationevent:navigationevent:1.1.1")
         implementation("androidx.navigationevent:navigationevent-compose:1.1.1")
         implementation("androidx.fragment:fragment:1.6.1")
+        implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+        implementation("androidx.tracing:tracing:1.3.0")
     }
 }

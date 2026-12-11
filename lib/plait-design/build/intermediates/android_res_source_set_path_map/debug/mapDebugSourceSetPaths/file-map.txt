@@ -1,9 +1,0 @@
-app.plait.design.plait-design-main-0 /home/jasonb/Projects/plait-design/design/src/main/res
-app.plait.design.plait-design-pngs-1 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/generated/res/pngs/debug
-app.plait.design.plait-design-updated_navigation_xml-2 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/generated/updated_navigation_xml/debug
-app.plait.design.plait-design-mergeDebugResources-3 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-app.plait.design.plait-design-mergeDebugResources-4 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-app.plait.design.plait-design-debug-5 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/intermediates/merged_res/debug/mergeDebugResources
-app.plait.design.plait-design-debug-6 /home/jasonb/Projects/plait-messaging/lib/plait-design/build/intermediates/packaged_res/debug/packageDebugResources
-app.plait.design.plait-design-debug-7 /home/jasonb/Projects/plait-messaging/lib/plait-design/src/debug/res
-gradleHome-0 /home/jasonb/.gradle

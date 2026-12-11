@@ -12,6 +12,7 @@ keystore.properties
 *.keystore
 local.properties
 /lib/build
+/lib/plait-design/build
 
 .kotlin
 
