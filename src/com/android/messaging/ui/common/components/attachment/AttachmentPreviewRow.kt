@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -23,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import kotlinx.collections.immutable.ImmutableList
 
@@ -88,7 +87,7 @@ internal fun AttachmentPreviewRemoveButton(
         ),
     ) {
         Icon(
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             contentDescription = pluralStringResource(
                 id = R.plurals.attachment_preview_close_content_description,
                 count = 1,

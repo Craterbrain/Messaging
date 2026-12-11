@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.HorizontalDivider
 import com.android.messaging.R
 import com.android.messaging.data.vcard.model.VCardAvatarPhoto
 import com.android.messaging.data.vcarddetail.model.VCardFieldAction
@@ -98,7 +97,7 @@ private fun VCardContactHeader(
     ) {
         ParticipantAvatar(
             avatarImage = avatarImage,
-            fallbackIcon = Icons.Rounded.Person,
+            fallbackIcon = PlaitVector.Person,
             fallbackSize = AvatarIconSize,
             fallbackLabel = participantAvatarLabel(
                 source = displayName,

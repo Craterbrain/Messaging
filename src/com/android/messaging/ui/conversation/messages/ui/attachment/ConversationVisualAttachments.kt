@@ -14,9 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,6 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.appsettings.model.LinkOpeningMode
 import com.android.messaging.ui.common.components.attachment.MediaThumbnail
@@ -306,7 +304,7 @@ private fun ConversationAttachmentThumbnail(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Description,
+                    imageVector = PlaitVector.Document,
                     contentDescription = null,
                 )
             }
@@ -351,7 +349,7 @@ private fun BoxScope.CenterPlayAffordance() {
         modifier = Modifier.align(alignment = Alignment.Center),
     ) {
         Icon(
-            imageVector = Icons.Rounded.PlayArrow,
+            imageVector = PlaitVector.Play,
             contentDescription = null,
             modifier = Modifier
                 .padding(all = 10.dp)

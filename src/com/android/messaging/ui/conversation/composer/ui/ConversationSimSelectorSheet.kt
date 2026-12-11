@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ParticipantId
 import com.android.messaging.data.subscription.model.Subscription
@@ -146,7 +145,7 @@ private fun ConversationSimSelectorRow(
 
         if (isSelected) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PlaitVector.Check,
                 contentDescription = stringResource(id = R.string.sim_selector_item_selected),
                 tint = MaterialTheme.colorScheme.primary,
             )

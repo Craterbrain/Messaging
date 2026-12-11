@@ -8,9 +8,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.net.Uri
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -18,6 +15,7 @@ import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.toPath
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
+import app.plait.design.PlaitVector
 import coil3.SingletonImageLoader
 import coil3.executeBlocking
 import coil3.request.ImageRequest
@@ -52,7 +50,7 @@ internal fun createParticipantAvatarBitmap(
         context = context,
         sizePx = sizePx,
         fallbackLabel = participantAvatarLabel(source = displayName),
-        fallbackIcon = Icons.Default.Person,
+        fallbackIcon = PlaitVector.Person,
         colorSeedCode = participantColorSeed(normalizedDestination = normalizedDestination),
     )
 }
@@ -62,7 +60,7 @@ internal fun createGroupAvatarBitmap(context: Context): Bitmap {
         context = context,
         sizePx = avatarBitmapSize(context = context),
         fallbackLabel = null,
-        fallbackIcon = Icons.Default.Group,
+        fallbackIcon = PlaitVector.People,
         colorSeedCode = null,
     )
 }
@@ -135,9 +133,9 @@ private fun fallbackColors(
             )
         }
 
-        else -> participantAvatarFallbackColors(
+        else -> participantAvatarToneColors(
             colorSeedCode = colorSeedCode,
-            isDarkTheme = isDarkTheme,
+            colorScheme = appColorScheme(context = context, isDarkTheme = isDarkTheme),
         )
     }
 }

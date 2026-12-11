@@ -1,8 +1,5 @@
 package com.android.messaging.ui.conversation.mediapicker.component.shared
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -12,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.conversation.mediapicker.component.PermissionFallback
 import com.android.messaging.ui.conversation.mediapicker.component.PickerOverlayBackgroundButton
 import com.android.messaging.ui.conversation.mediapicker.component.PickerOverlayIconButton
@@ -112,7 +110,7 @@ internal class ConversationMediaPickerSharedControlsTest {
                 PermissionFallback(
                     icon = {
                         Icon(
-                            imageVector = Icons.Rounded.CameraAlt,
+                            imageVector = PlaitVector.Camera,
                             contentDescription = null,
                         )
                     },
@@ -129,7 +127,7 @@ internal class ConversationMediaPickerSharedControlsTest {
             AppTheme {
                 PickerOverlayBackgroundButton(
                     contentDescription = BACKGROUND_BUTTON_DESCRIPTION,
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PlaitVector.Close,
                     onClick = onButtonClick,
                 )
             }
@@ -142,7 +140,7 @@ internal class ConversationMediaPickerSharedControlsTest {
                 PickerOverlayIconButton(
                     contentDescription = ICON_BUTTON_DESCRIPTION,
                     enabled = enabled,
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PlaitVector.Close,
                     onClick = onButtonClick,
                 )
             }

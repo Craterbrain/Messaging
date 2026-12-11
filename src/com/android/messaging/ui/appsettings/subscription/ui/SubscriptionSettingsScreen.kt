@@ -13,15 +13,11 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,12 +32,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.SettingsGroupScope
+import app.plait.design.m3.AlertDialog
+import app.plait.design.m3.OutlinedTextField
+import app.plait.design.m3.TextButton
 import com.android.messaging.R
 import com.android.messaging.data.subscription.model.SubId
 import com.android.messaging.ui.appsettings.common.SettingsCategoryHeader
 import com.android.messaging.ui.appsettings.common.SettingsClickableItem
 import com.android.messaging.ui.appsettings.common.SettingsSwitchItem
 import com.android.messaging.ui.appsettings.common.SettingsTopAppBar
+import com.android.messaging.ui.appsettings.common.settingsGroup
 import com.android.messaging.ui.appsettings.subscription.model.PhoneNumberDialogUiState
 import com.android.messaging.ui.appsettings.subscription.model.SubscriptionSettingsAction as Action
 import com.android.messaging.ui.appsettings.subscription.model.SubscriptionUiState
@@ -147,41 +148,42 @@ private fun LazyListScope.mmsSettingsItems(
         )
     }
 
-    if (subscriptionSettings.isGroupMmsSupported) {
-        item(key = "group_mms") {
+    settingsGroup(key = "mms_settings") {
+        if (subscriptionSettings.isGroupMmsSupported) {
+            row {
+                SettingsClickableItem(
+                    title = stringResource(R.string.group_mms_pref_title),
+                    summary = if (subscriptionSettings.isGroupMmsEnabled) {
+                        stringResource(R.string.enable_group_mms)
+                    } else {
+                        stringResource(R.string.disable_group_mms)
+                    },
+                    enabled = subscriptionSettings.isDefaultSmsApp,
+                    onClick = onGroupMmsClick,
+                )
+            }
+        }
+
+        row {
             SettingsClickableItem(
-                title = stringResource(R.string.group_mms_pref_title),
-                summary = if (subscriptionSettings.isGroupMmsEnabled) {
-                    stringResource(R.string.enable_group_mms)
-                } else {
-                    stringResource(R.string.disable_group_mms)
-                },
-                enabled = subscriptionSettings.isDefaultSmsApp,
-                onClick = onGroupMmsClick,
+                title = stringResource(R.string.mms_phone_number_pref_title),
+                summary = subscriptionSettings.displayDetail.asLtrText(),
+                onClick = onPhoneNumberClick,
             )
         }
-    }
 
-    item(key = "phone_number") {
-        SettingsClickableItem(
-            title = stringResource(R.string.mms_phone_number_pref_title),
-            summary = subscriptionSettings.displayDetail.asLtrText(),
-            onClick = onPhoneNumberClick,
+        autoRetrieveMmsItems(
+            subscriptionSettings = subscriptionSettings,
+            onAction = onAction,
         )
     }
-
-    autoRetrieveMmsItems(
-        subscriptionSettings = subscriptionSettings,
-        onAction = onAction,
-    )
 }
 
-private fun LazyListScope.autoRetrieveMmsItems(
+private fun SettingsGroupScope.autoRetrieveMmsItems(
     subscriptionSettings: SubscriptionUiState,
     onAction: (Action) -> Unit,
 ) {
     autoRetrieveSwitchItem(
-        key = "auto_retrieve_mms",
         subscriptionSettings = subscriptionSettings,
         titleResId = R.string.auto_retrieve_mms_pref_title,
         summaryResId = R.string.auto_retrieve_mms_pref_summary,
@@ -193,7 +195,6 @@ private fun LazyListScope.autoRetrieveMmsItems(
     )
 
     autoRetrieveSwitchItem(
-        key = "auto_retrieve_mms_roaming",
         subscriptionSettings = subscriptionSettings,
         titleResId = R.string.auto_retrieve_mms_when_roaming_pref_title,
         summaryResId = R.string.auto_retrieve_mms_when_roaming_pref_summary,
@@ -205,8 +206,7 @@ private fun LazyListScope.autoRetrieveMmsItems(
     )
 }
 
-private fun LazyListScope.autoRetrieveSwitchItem(
-    key: String,
+private fun SettingsGroupScope.autoRetrieveSwitchItem(
     subscriptionSettings: SubscriptionUiState,
     @StringRes titleResId: Int,
     @StringRes summaryResId: Int,
@@ -214,7 +214,7 @@ private fun LazyListScope.autoRetrieveSwitchItem(
     dependencyEnabled: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    item(key = key) {
+    row {
         SettingsSwitchItem(
             title = stringResource(titleResId),
             summary = when {
@@ -241,41 +241,40 @@ private fun LazyListScope.advancedSettingsItems(
         subscriptionSettings.isWirelessAlertsSupported
     if (!hasAdvanced) return
 
-    item(key = "advanced_divider") {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-    }
     item(key = "advanced_category_header") {
         SettingsCategoryHeader(
             title = stringResource(R.string.advanced_category_pref_title),
         )
     }
 
-    if (subscriptionSettings.isDeliveryReportsSupported) {
-        item(key = "delivery_reports") {
-            SettingsSwitchItem(
-                title = stringResource(R.string.delivery_reports_pref_title),
-                summary = stringResource(R.string.delivery_reports_pref_summary),
-                checked = subscriptionSettings.deliveryReportsEnabled,
-                enabled = subscriptionSettings.isDefaultSmsApp,
-                onCheckedChange = { enabled ->
-                    onAction(
-                        Action.DeliveryReportsChanged(enabled),
-                    )
-                },
-            )
+    settingsGroup(key = "advanced_settings") {
+        if (subscriptionSettings.isDeliveryReportsSupported) {
+            row {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.delivery_reports_pref_title),
+                    summary = stringResource(R.string.delivery_reports_pref_summary),
+                    checked = subscriptionSettings.deliveryReportsEnabled,
+                    enabled = subscriptionSettings.isDefaultSmsApp,
+                    onCheckedChange = { enabled ->
+                        onAction(
+                            Action.DeliveryReportsChanged(enabled),
+                        )
+                    },
+                )
+            }
         }
-    }
 
-    if (subscriptionSettings.isWirelessAlertsSupported) {
-        item(key = "wireless_alerts") {
-            SettingsClickableItem(
-                title = stringResource(R.string.wireless_alerts_title),
-                onClick = {
-                    onAction(
-                        Action.WirelessAlertsClicked,
-                    )
-                },
-            )
+        if (subscriptionSettings.isWirelessAlertsSupported) {
+            row {
+                SettingsClickableItem(
+                    title = stringResource(R.string.wireless_alerts_title),
+                    onClick = {
+                        onAction(
+                            Action.WirelessAlertsClicked,
+                        )
+                    },
+                )
+            }
         }
     }
 }

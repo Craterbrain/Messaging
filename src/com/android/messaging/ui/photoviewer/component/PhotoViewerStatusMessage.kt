@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BrokenImage
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -14,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 
 @Composable
@@ -43,7 +42,7 @@ private fun PhotoViewerStatusMessage(
         verticalArrangement = Arrangement.spacedBy(space = 12.dp),
     ) {
         Icon(
-            imageVector = Icons.Rounded.BrokenImage,
+            imageVector = PlaitVector.BrokenImage,
             contentDescription = null,
             modifier = Modifier.size(size = 40.dp),
             tint = MaterialTheme.colorScheme.inverseOnSurface,

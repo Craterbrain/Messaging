@@ -11,12 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cameraswitch
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.FlashAuto
-import androidx.compose.material.icons.rounded.FlashOff
-import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.attachment.formatAudioDuration
 import com.android.messaging.ui.common.components.mediapreview.mediaOverlayContainerColor
@@ -59,7 +54,7 @@ internal fun ConversationMediaCaptureTopBar(
             contentDescription = stringResource(
                 id = R.string.conversation_media_picker_close_content_description,
             ),
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             onClick = onCloseClick,
         )
         if (hasFlashUnit && captureMode == ConversationCaptureMode.Photo) {
@@ -69,9 +64,9 @@ internal fun ConversationMediaCaptureTopBar(
                 ),
                 enabled = !isPhotoCaptureInProgress && !isRecording,
                 imageVector = when (photoFlashMode) {
-                    ConversationPhotoFlashMode.Auto -> Icons.Rounded.FlashAuto
-                    ConversationPhotoFlashMode.Off -> Icons.Rounded.FlashOff
-                    ConversationPhotoFlashMode.On -> Icons.Rounded.FlashOn
+                    ConversationPhotoFlashMode.Auto -> PlaitVector.FlashAuto
+                    ConversationPhotoFlashMode.Off -> PlaitVector.FlashOff
+                    ConversationPhotoFlashMode.On -> PlaitVector.FlashOn
                 },
                 onClick = onFlashClick,
             )
@@ -139,7 +134,7 @@ internal fun ConversationMediaCaptureControls(
                     id = R.string.camera_switch_camera_facing,
                 ),
                 enabled = !isPhotoCaptureInProgress && !isRecording,
-                imageVector = Icons.Rounded.Cameraswitch,
+                imageVector = PlaitVector.SwitchCamera,
                 onClick = onSwitchCameraClick,
             )
         }

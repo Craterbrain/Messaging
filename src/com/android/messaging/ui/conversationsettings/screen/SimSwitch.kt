@@ -10,10 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SimCard
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.DropdownMenu
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ParticipantId
 import com.android.messaging.data.conversation.model.metadata.ConversationSubscriptionLabel
@@ -97,7 +95,7 @@ private fun SimSwitchItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.SimCard,
+                    imageVector = PlaitVector.SimCard,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
@@ -155,7 +153,7 @@ private fun SimSwitchItemMenu(
     Box {
         IconButton(onClick = { onExpandedChange(true) }) {
             Icon(
-                imageVector = Icons.Default.SwapHoriz,
+                imageVector = PlaitVector.SwapHoriz,
                 contentDescription = stringResource(R.string.sim_selector_item_title),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

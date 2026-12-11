@@ -7,11 +7,8 @@ package com.android.messaging.ui.conversation.entry
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -26,6 +23,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversation.model.ParticipantId
@@ -185,13 +184,13 @@ private fun NewChatTopAppBar(
             containerColor = containerColor,
         ),
         navigationIcon = {
-            IconButton(
+            TileIconButton(
                 modifier = Modifier
                     .testTag(tag = NEW_CHAT_NAVIGATE_BACK_BUTTON_TEST_TAG),
                 onClick = onNavigateBack,
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    imageVector = PlaitVector.Back,
                     contentDescription = stringResource(id = R.string.back),
                 )
             }

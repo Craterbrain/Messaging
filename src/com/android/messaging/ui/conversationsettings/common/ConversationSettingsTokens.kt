@@ -17,7 +17,7 @@ private val GroupedItemInnerCornerSize = CornerSize(GroupedItemInnerCornerRadius
 
 internal val MaterialTheme.settingsCardShape: CornerBasedShape
     @Composable @ReadOnlyComposable
-    get() = shapes.medium
+    get() = shapes.large
 
 internal val MaterialTheme.groupedMiddleItemShape: CornerBasedShape
     @Composable @ReadOnlyComposable
@@ -25,14 +25,14 @@ internal val MaterialTheme.groupedMiddleItemShape: CornerBasedShape
 
 internal val MaterialTheme.groupedTopItemShape: CornerBasedShape
     @Composable @ReadOnlyComposable
-    get() = shapes.medium.copy(
+    get() = shapes.large.copy(
         bottomStart = GroupedItemInnerCornerSize,
         bottomEnd = GroupedItemInnerCornerSize,
     )
 
 internal val MaterialTheme.groupedBottomItemShape: CornerBasedShape
     @Composable @ReadOnlyComposable
-    get() = shapes.medium.copy(
+    get() = shapes.large.copy(
         topStart = GroupedItemInnerCornerSize,
         topEnd = GroupedItemInnerCornerSize,
     )

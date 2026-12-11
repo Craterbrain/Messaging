@@ -4,13 +4,12 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.data.conversation.model.MessageId
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
 import com.android.messaging.ui.common.components.participant.participantAvatarLabel
@@ -48,7 +47,7 @@ internal fun ConversationMessageAvatar(
             normalizedDestination = message.senderNormalizedDestination,
         ),
         fallbackSize = CONVERSATION_MESSAGE_AVATAR_FALLBACK_SIZE,
-        fallbackIcon = Icons.Rounded.Person,
+        fallbackIcon = PlaitVector.Person,
     )
 }
 

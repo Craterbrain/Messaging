@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.core.MessagingPreviewColumn
 
@@ -69,7 +68,7 @@ internal fun MessageSubjectChip(
         ) {
             Icon(
                 modifier = Modifier.size(size = 20.dp),
-                imageVector = Icons.Rounded.Cancel,
+                imageVector = PlaitVector.Cancel,
                 contentDescription = stringResource(R.string.delete_subject_content_description),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

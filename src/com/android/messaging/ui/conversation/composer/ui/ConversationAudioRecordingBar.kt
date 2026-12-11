@@ -29,11 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,6 +44,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.attachment.formatAudioDuration
 import com.android.messaging.ui.conversation.CONVERSATION_AUDIO_RECORDING_BAR_TEST_TAG
@@ -223,7 +219,7 @@ private fun AudioRecordingDeleteIcon(
             ),
     ) {
         Icon(
-            imageVector = Icons.Rounded.DeleteOutline,
+            imageVector = PlaitVector.Delete,
             contentDescription = null,
             tint = tint,
         )
@@ -274,7 +270,7 @@ private fun AudioRecordingCancelHint(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+            imageVector = PlaitVector.Back,
             contentDescription = null,
             tint = contentColor.copy(alpha = hintAlpha),
         )
@@ -388,7 +384,7 @@ internal fun ConversationAudioRecordingLockAffordance(
     ) {
         Icon(
             modifier = Modifier.size(size = 18.dp),
-            imageVector = Icons.Rounded.Lock,
+            imageVector = PlaitVector.Lock,
             contentDescription = null,
             tint = visualState.contentColor,
         )
@@ -399,7 +395,7 @@ internal fun ConversationAudioRecordingLockAffordance(
 
         Icon(
             modifier = Modifier.size(size = 18.dp),
-            imageVector = Icons.Rounded.KeyboardArrowUp,
+            imageVector = PlaitVector.KeyboardArrowUp,
             contentDescription = null,
             tint = visualState.contentColor,
         )

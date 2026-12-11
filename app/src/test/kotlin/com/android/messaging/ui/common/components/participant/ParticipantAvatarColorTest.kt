@@ -1,5 +1,7 @@
 package com.android.messaging.ui.common.components.participant
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
@@ -22,43 +24,23 @@ class ParticipantAvatarColorTest {
     }
 
     @Test
-    fun participantAvatarFallbackColors_returnsStableColorsForSeed() {
-        val first = participantAvatarFallbackColors(
-            colorSeedCode = "dest:+31612345678",
-            isDarkTheme = false,
-        )
-        val second = participantAvatarFallbackColors(
-            colorSeedCode = "dest:+31612345678",
-            isDarkTheme = false,
-        )
+    fun participantAvatarToneColors_areThoseOfTheSchemeAndStableForSeed() {
+        val scheme = lightColorScheme()
+        val seeds = (0 until 200).map { "+1555010${it.toString().padStart(4, '0')}" }
+        val colors = seeds.map { participantAvatarToneColors(it, scheme) }
 
-        assertEquals(first, second)
+        assertEquals(colors, seeds.map { participantAvatarToneColors(it, scheme) })
+        assertEquals(
+            setOf(scheme.primaryContainer, scheme.secondaryContainer, scheme.tertiaryContainer),
+            colors.map { it.background }.toSet(),
+        )
     }
 
     @Test
-    fun participantAvatarFallbackColors_returnsDifferentBackgroundsForDifferentSeeds() {
-        val first = participantAvatarFallbackColors(
-            colorSeedCode = "dest:+31612345678",
-            isDarkTheme = false,
-        )
-        val second = participantAvatarFallbackColors(
-            colorSeedCode = "conversation:42",
-            isDarkTheme = false,
-        )
-
-        assertNotEquals(first.background, second.background)
-    }
-
-    @Test
-    fun participantAvatarFallbackColors_returnsThemeSpecificTonePair() {
-        val light = participantAvatarFallbackColors(
-            colorSeedCode = "dest:+31612345678",
-            isDarkTheme = false,
-        )
-        val dark = participantAvatarFallbackColors(
-            colorSeedCode = "dest:+31612345678",
-            isDarkTheme = true,
-        )
+    fun participantAvatarToneColors_followTheTheme() {
+        val seed = "dest:+31612345678"
+        val light = participantAvatarToneColors(seed, lightColorScheme())
+        val dark = participantAvatarToneColors(seed, darkColorScheme())
 
         assertNotEquals(light.background, dark.background)
         assertNotEquals(light.content, dark.content)

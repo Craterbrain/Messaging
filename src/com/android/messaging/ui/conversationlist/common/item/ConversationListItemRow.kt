@@ -7,11 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.NotificationsPaused
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversationlist.model.ConversationListMessageStatus
@@ -132,16 +128,16 @@ private fun ConversationListItemBadges(item: ConversationListItemUiModel) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.isEnterprise) {
-            ConversationListItemBadgeIcon(Icons.Default.Work)
+            ConversationListItemBadgeIcon(PlaitVector.Work)
         }
 
         when {
-            item.isMuted -> ConversationListItemBadgeIcon(Icons.Default.NotificationsOff)
-            item.isSnoozed -> ConversationListItemBadgeIcon(Icons.Default.NotificationsPaused)
+            item.isMuted -> ConversationListItemBadgeIcon(PlaitVector.NotificationsOff)
+            item.isSnoozed -> ConversationListItemBadgeIcon(PlaitVector.NotificationsPaused)
         }
 
         if (item.isPinned) {
-            ConversationListItemBadgeIcon(Icons.Default.PushPin)
+            ConversationListItemBadgeIcon(PlaitVector.PinMessageFill)
         }
     }
 }

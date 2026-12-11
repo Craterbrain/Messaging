@@ -26,9 +26,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +58,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.conversation.composer.model.ConversationSendActionButtonGestureState
 import com.android.messaging.ui.conversation.composer.model.ConversationSendActionButtonMode
@@ -459,7 +457,7 @@ private fun ConversationSendActionButtonIcon(
         when (currentMode) {
             ConversationSendActionButtonMode.Send -> {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.Send,
+                    imageVector = PlaitVector.Send,
                     contentDescription = stringResource(
                         id = R.string.sendButtonContentDescription,
                     ),
@@ -468,7 +466,7 @@ private fun ConversationSendActionButtonIcon(
 
             ConversationSendActionButtonMode.Record -> {
                 Icon(
-                    imageVector = Icons.Rounded.Mic,
+                    imageVector = PlaitVector.Mic,
                     contentDescription = stringResource(
                         id = R.string.audio_record_view_content_description,
                     ),

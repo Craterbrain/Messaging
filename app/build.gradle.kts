@@ -61,8 +61,8 @@ android {
     namespace = "com.android.messaging"
 
     defaultConfig {
-        versionCode = 20000019
-        versionName = "18-plait.1"  // PlaitOS: upstream 18 plus the unified look and attach sheet
+        versionCode = 20000021
+        versionName = "19-plait.1"
         minSdk = 36
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -230,6 +230,7 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("debug")
 }
 
 dependencies {
+    implementation(project(":lib:plait-design"))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.compose)

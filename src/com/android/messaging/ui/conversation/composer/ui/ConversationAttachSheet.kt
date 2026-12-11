@@ -1,20 +1,12 @@
 package com.android.messaging.ui.conversation.composer.ui
 
 import android.Manifest
-import android.view.WindowManager
-import androidx.compose.material3.Surface
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntRect
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupPositionProvider
-import androidx.compose.ui.window.PopupProperties
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -30,28 +22,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AttachFile
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.EmojiEmotions
-import androidx.compose.material.icons.rounded.Gif
-import androidx.compose.material.icons.rounded.LocationOn
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Face
-import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.android.messaging.datamodel.MediaScratchFileProvider
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -59,16 +39,25 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
+import app.plait.design.PlaitVector
 import com.android.messaging.R
+import com.android.messaging.datamodel.MediaScratchFileProvider
 import com.android.messaging.ui.conversation.CONVERSATION_ATTACHMENT_AUDIO_MENU_ITEM_TEST_TAG
 import com.android.messaging.ui.conversation.CONVERSATION_ATTACHMENT_CONTACT_MENU_ITEM_TEST_TAG
 import com.android.messaging.ui.conversation.CONVERSATION_ATTACHMENT_MEDIA_MENU_ITEM_TEST_TAG
+import java.util.Locale
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Locale
-import kotlin.math.roundToInt
 
 /** PlaitOS: what the attach sheet can do. Gallery and Camera open the existing media picker (camera and photos). */
 internal enum class AttachAction { Gallery, Camera, Gifs, Stickers, Files, Voice, Contact, Location, Notes, Schedule, SelfieGif }
@@ -211,17 +200,17 @@ internal fun ConversationAttachSheet(
     onAction: (AttachAction) -> Unit,
 ) {
     val tiles = listOf(
-        AttachTile(AttachAction.Gallery, Icons.Rounded.PhotoLibrary, R.string.plait_attach_gallery),
-        AttachTile(AttachAction.Camera, Icons.Rounded.PhotoCamera, R.string.plait_attach_camera),
-        AttachTile(AttachAction.Gifs, Icons.Rounded.Gif, R.string.plait_attach_gifs),
-        AttachTile(AttachAction.Stickers, Icons.Rounded.EmojiEmotions, R.string.plait_attach_stickers),
-        AttachTile(AttachAction.Files, Icons.Rounded.AttachFile, R.string.plait_attach_files),
-        AttachTile(AttachAction.Voice, Icons.Rounded.Mic, R.string.mediapicker_audio_title, isAudioRecordActionEnabled),
-        AttachTile(AttachAction.Contact, Icons.Rounded.Person, R.string.mediapicker_contact_title),
-        AttachTile(AttachAction.Location, Icons.Rounded.LocationOn, R.string.plait_attach_location),
-        AttachTile(AttachAction.Notes, Icons.Rounded.EditNote, R.string.plait_attach_notes),
-        AttachTile(AttachAction.Schedule, Icons.Rounded.Schedule, R.string.plait_schedule_title),
-        AttachTile(AttachAction.SelfieGif, Icons.Rounded.Face, R.string.plait_selfie_gif),
+        AttachTile(AttachAction.Gallery, PlaitVector.PhotoLibrary, R.string.plait_attach_gallery),
+        AttachTile(AttachAction.Camera, PlaitVector.Camera, R.string.plait_attach_camera),
+        AttachTile(AttachAction.Gifs, PlaitVector.Gif, R.string.plait_attach_gifs),
+        AttachTile(AttachAction.Stickers, PlaitVector.Emoji, R.string.plait_attach_stickers),
+        AttachTile(AttachAction.Files, PlaitVector.Attach, R.string.plait_attach_files),
+        AttachTile(AttachAction.Voice, PlaitVector.Mic, R.string.mediapicker_audio_title, isAudioRecordActionEnabled),
+        AttachTile(AttachAction.Contact, PlaitVector.Person, R.string.mediapicker_contact_title),
+        AttachTile(AttachAction.Location, PlaitVector.Location, R.string.plait_attach_location),
+        AttachTile(AttachAction.Notes, PlaitVector.EditNote, R.string.plait_attach_notes),
+        AttachTile(AttachAction.Schedule, PlaitVector.Clock, R.string.plait_schedule_title),
+        AttachTile(AttachAction.SelfieGif, PlaitVector.Face, R.string.plait_selfie_gif),
     ).filter { showSchedule || it.action != AttachAction.Schedule }
     Popup(
         popupPositionProvider = AboveAnchorFullWidth,

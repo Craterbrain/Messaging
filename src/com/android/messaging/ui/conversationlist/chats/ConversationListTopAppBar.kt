@@ -2,11 +2,8 @@ package com.android.messaging.ui.conversationlist.chats
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -15,9 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.conversationlist.chats.model.ConversationListAction as Action
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -56,8 +55,8 @@ internal fun ConversationListTopAppBar(
                 isDebugEnabled = isDebugEnabled,
                 onAction = onAction,
             )
-            IconButton(onClick = { onAction(Action.SettingsClicked) }) {
-                Icon(Icons.Rounded.Settings, stringResource(R.string.action_settings))
+            TileIconButton(onClick = { onAction(Action.SettingsClicked) }) {
+                Icon(PlaitVector.Settings, stringResource(R.string.action_settings))
             }
         },
     )

@@ -9,10 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -28,6 +24,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.Button
 import com.android.messaging.ui.common.components.mediapreview.mediaOverlayContainerColor
 import com.android.messaging.ui.common.components.mediapreview.mediaOverlayContentColor
 import com.android.messaging.ui.core.MessagingPreviewColumn
@@ -86,7 +84,7 @@ internal fun PermissionFallback(
                 shape = MaterialTheme.shapes.extraLarge,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.CameraAlt,
+                    imageVector = PlaitVector.Camera,
                     contentDescription = null,
                 )
                 Spacer(modifier = Modifier.width(width = 8.dp))
@@ -161,7 +159,7 @@ private fun ConversationMediaPickerSharedPreview() {
             PermissionFallback(
                 icon = {
                     Icon(
-                        imageVector = Icons.Rounded.CameraAlt,
+                        imageVector = PlaitVector.Camera,
                         contentDescription = null,
                     )
                 },
@@ -172,7 +170,7 @@ private fun ConversationMediaPickerSharedPreview() {
             Spacer(modifier = Modifier.size(size = 12.dp))
             PickerOverlayIconButton(
                 contentDescription = "Close",
-                imageVector = Icons.Rounded.Close,
+                imageVector = PlaitVector.Close,
                 onClick = {},
             )
         }

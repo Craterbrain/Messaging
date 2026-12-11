@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 
 private val ItemHorizontalPadding = 8.dp
 private val ItemVerticalPadding = 8.dp
-private val ListRowShape = RoundedCornerShape(percent = 50)
+private val ListRowShape = RoundedCornerShape(size = 14.dp)
 
 @Composable
 internal fun TwoLineListItem(

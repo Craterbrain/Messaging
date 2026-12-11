@@ -19,10 +19,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
-import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -48,6 +45,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.ui.common.components.ComposeBarControlHeight
@@ -466,11 +464,11 @@ private fun ScrollToTopFab(
     ) {
         SmallFloatingActionButton(
             onClick = onClick,
-            shape = CircleShape,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(size = 12.dp),
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
         ) {
             Icon(
-                imageVector = Icons.Rounded.ArrowUpward,
+                imageVector = PlaitVector.ArrowUp,
                 contentDescription = stringResource(R.string.conversation_list_scroll_to_top),
             )
         }
@@ -495,7 +493,7 @@ private fun StartChatFab(
             onClick = onClick,
             modifier = Modifier.height(height = ComposeBarControlHeight),
             expanded = expanded,
-            leadingIcon = Icons.AutoMirrored.Rounded.Chat,
+            leadingIcon = PlaitVector.Message,
         )
     }
 }

@@ -7,26 +7,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Subject
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.NotificationsPaused
-import androidx.compose.material.icons.rounded.Archive
-import androidx.compose.material.icons.rounded.Call
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.GroupAdd
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PersonAdd
-import androidx.compose.material.icons.rounded.SimCard
-import androidx.compose.material.icons.rounded.Unarchive
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -50,6 +33,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.DropdownMenu
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
 import com.android.messaging.ui.common.components.participant.participantAvatarLabel
@@ -137,11 +123,11 @@ internal fun ConversationTopAppBar(
             )
         },
         navigationIcon = {
-            IconButton(
+            TileIconButton(
                 onClick = onNavigateBack,
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    imageVector = PlaitVector.Back,
                     contentDescription = stringResource(id = R.string.back),
                 )
             }
@@ -264,7 +250,7 @@ private fun ConversationTopAppBarText(
             if (presentation.isSnoozed) {
                 Icon(
                     modifier = Modifier.size(size = CONVERSATION_TOP_APP_BAR_SNOOZE_ICON_SIZE),
-                    imageVector = Icons.Default.NotificationsPaused,
+                    imageVector = PlaitVector.NotificationsPaused,
                     contentDescription = stringResource(R.string.conversation_list_status_snoozed),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -303,12 +289,12 @@ private fun ConversationTopAppBarActions(
     onSimSelectorClick: () -> Unit,
 ) {
     if (isCallVisible) {
-        IconButton(
+        TileIconButton(
             modifier = Modifier.testTag(CONVERSATION_CALL_BUTTON_TEST_TAG),
             onClick = onCallClick,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Call,
+                imageVector = PlaitVector.Call,
                 contentDescription = stringResource(id = R.string.action_call),
             )
         }
@@ -343,12 +329,12 @@ private fun ConversationTopAppBarOverflowMenu(
 ) {
     var isExpanded by remember { mutableStateOf(value = false) }
 
-    IconButton(
+    TileIconButton(
         modifier = Modifier.testTag(CONVERSATION_OVERFLOW_BUTTON_TEST_TAG),
         onClick = { isExpanded = true },
     ) {
         Icon(
-            imageVector = Icons.Rounded.MoreVert,
+            imageVector = PlaitVector.MoreVert,
             contentDescription = stringResource(id = R.string.action_more_options),
         )
     }
@@ -393,7 +379,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         testTag = CONVERSATION_SIM_SELECTOR_MENU_ITEM_TEST_TAG,
         label = stringResource(R.string.conversation_switch_sims),
         secondaryLabel = simSelectorLabel,
-        icon = Icons.Rounded.SimCard,
+        icon = PlaitVector.SimCard,
         onClick = { onItemClick(onSimSelectorClick) },
     )
 
@@ -401,7 +387,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isAddPeopleVisible,
         testTag = CONVERSATION_ADD_PEOPLE_BUTTON_TEST_TAG,
         label = stringResource(id = R.string.conversation_add_people),
-        icon = Icons.Rounded.GroupAdd,
+        icon = PlaitVector.GroupAdd,
         onClick = { onItemClick(onAddPeopleClick) },
     )
 
@@ -409,7 +395,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isAddContactVisible,
         testTag = CONVERSATION_ADD_CONTACT_BUTTON_TEST_TAG,
         label = stringResource(id = R.string.action_add_contact),
-        icon = Icons.Rounded.PersonAdd,
+        icon = PlaitVector.PersonAdd,
         onClick = { onItemClick(onAddContactClick) },
     )
 
@@ -417,7 +403,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isShowSubjectFieldVisible,
         testTag = CONVERSATION_SHOW_SUBJECT_FIELD_MENU_ITEM_TEST_TAG,
         label = stringResource(id = R.string.conversation_show_subject_field),
-        icon = Icons.AutoMirrored.Rounded.Subject,
+        icon = PlaitVector.Subject,
         onClick = { onItemClick(onShowSubjectFieldClick) },
     )
 
@@ -425,7 +411,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isArchiveVisible,
         testTag = CONVERSATION_ARCHIVE_BUTTON_TEST_TAG,
         label = stringResource(id = R.string.action_archive),
-        icon = Icons.Rounded.Archive,
+        icon = PlaitVector.Archive,
         onClick = { onItemClick(onArchiveClick) },
     )
 
@@ -433,7 +419,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isUnarchiveVisible,
         testTag = CONVERSATION_UNARCHIVE_BUTTON_TEST_TAG,
         label = stringResource(id = R.string.action_unarchive),
-        icon = Icons.Rounded.Unarchive,
+        icon = PlaitVector.Unarchive,
         onClick = { onItemClick(onUnarchiveClick) },
     )
 
@@ -441,7 +427,7 @@ private fun ConversationTopAppBarOverflowMenuContent(
         isVisible = visibility.isDeleteConversationVisible,
         testTag = CONVERSATION_DELETE_CONVERSATION_BUTTON_TEST_TAG,
         label = stringResource(id = R.string.action_delete),
-        icon = Icons.Rounded.Delete,
+        icon = PlaitVector.Delete,
         onClick = { onItemClick(onDeleteConversationClick) },
     )
 }
@@ -501,7 +487,7 @@ private fun ConversationAvatar(
                 size = CONVERSATION_TOP_APP_BAR_AVATAR_SIZE,
                 fallbackLabel = null,
                 fallbackSize = CONVERSATION_TOP_APP_BAR_AVATAR_FALLBACK_SIZE,
-                fallbackIcon = Icons.Rounded.Group,
+                fallbackIcon = PlaitVector.People,
             )
         }
 
@@ -516,8 +502,8 @@ private fun ConversationAvatar(
                 ),
                 fallbackSize = CONVERSATION_TOP_APP_BAR_AVATAR_FALLBACK_SIZE,
                 fallbackIcon = when {
-                    isBlocked -> Icons.Default.Block
-                    else -> Icons.Rounded.Person
+                    isBlocked -> PlaitVector.Block
+                    else -> PlaitVector.Person
                 },
             )
         }

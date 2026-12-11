@@ -2,8 +2,6 @@ package com.android.messaging.ui.conversation.composer.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.domain.conversation.usecase.draft.model.ConversationDraftSendProtocol
 import com.android.messaging.ui.conversation.CONVERSATION_MMS_INDICATOR_TEST_TAG
@@ -86,7 +85,7 @@ internal fun ConversationComposeAttachmentMenu(
             enabled = enabled,
         ) {
             Icon(
-                imageVector = Icons.Rounded.AddCircleOutline,
+                imageVector = PlaitVector.AddCircle,
                 contentDescription = stringResource(
                     id = R.string.attachMediaButtonContentDescription,
                 ),

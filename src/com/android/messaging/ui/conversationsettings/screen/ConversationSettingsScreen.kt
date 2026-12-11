@@ -19,15 +19,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.Snooze
-import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -57,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversation.model.ParticipantId
@@ -415,7 +407,7 @@ private fun LazyListScope.contactItems(
                 val destination = participant.normalizedDestination.orEmpty()
 
                 ContactButtonItem(
-                    imageVector = Icons.Default.Call,
+                    imageVector = PlaitVector.Call,
                     text = stringResource(R.string.action_call),
                     onClick = {
                         onAction(ParticipantAction.ParticipantCallClicked(destination))
@@ -425,9 +417,9 @@ private fun LazyListScope.contactItems(
             }
             if (uiState.canShowContact) {
                 val (icon, textRes) = if (uiState.isContactSaved) {
-                    Icons.Default.Person to R.string.action_contact_info
+                    PlaitVector.Person to R.string.action_contact_info
                 } else {
-                    Icons.Default.PersonAdd to R.string.action_add_contact
+                    PlaitVector.PersonAdd to R.string.action_add_contact
                 }
 
                 ContactButtonItem(
@@ -510,7 +502,7 @@ private fun LazyListScope.generalSettingsItems(
             val displayDestination = otherParticipant.displayDestination.orEmpty().asLtrText()
 
             ConversationSettingsItem(
-                icon = Icons.Default.Block,
+                icon = PlaitVector.Block,
                 title = stringResource(titleRes, displayDestination),
                 onClick = {
                     if (otherParticipant.isBlocked) {
@@ -538,14 +530,14 @@ private fun GeneralSettingsCard(
     }
 
     val (archiveIcon, archiveTitleRes) = if (uiState.isArchived) {
-        Icons.Default.Unarchive to R.string.action_unarchive
+        PlaitVector.Unarchive to R.string.action_unarchive
     } else {
-        Icons.Default.Archive to R.string.action_archive
+        PlaitVector.Archive to R.string.action_archive
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(GroupedItemSpacing)) {
         ConversationSettingsItem(
-            icon = Icons.Default.Snooze,
+            icon = PlaitVector.Snooze,
             title = stringResource(snoozeTitleRes),
             onClick = {
                 if (uiState.isSnoozed) {
@@ -558,7 +550,7 @@ private fun GeneralSettingsCard(
         )
 
         ConversationSettingsItem(
-            icon = Icons.Default.Notifications,
+            icon = PlaitVector.Notifications,
             title = stringResource(R.string.notifications_enabled_conversation_pref_title),
             onClick = { onAction(Action.NotificationsClicked) },
             shape = MaterialTheme.groupedMiddleItemShape,
@@ -702,13 +694,13 @@ private fun ContactButtonItemPreview() {
     MessagingPreviewTheme {
         Row(horizontalArrangement = Arrangement.spacedBy(SectionSpacing)) {
             ContactButtonItem(
-                imageVector = Icons.Default.Call,
+                imageVector = PlaitVector.Call,
                 text = "Call",
                 onClick = {},
                 modifier = Modifier.weight(1f),
             )
             ContactButtonItem(
-                imageVector = Icons.Default.Person,
+                imageVector = PlaitVector.Person,
                 text = "Contact info",
                 onClick = {},
                 modifier = Modifier.weight(1f),

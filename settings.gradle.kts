@@ -15,3 +15,6 @@ dependencyResolutionManagement {
 
 include(":app")
 include(":lib:platform_frameworks_opt_vcard")
+
+// The shared PlaitOS look
+include(":lib:plait-design")

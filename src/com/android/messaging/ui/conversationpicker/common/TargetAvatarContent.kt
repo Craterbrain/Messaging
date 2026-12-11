@@ -1,9 +1,7 @@
 package com.android.messaging.ui.conversationpicker.common
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.graphics.vector.ImageVector
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.participant.participantAvatarLabel
 import com.android.messaging.ui.common.components.participant.participantColorSeed
 import com.android.messaging.ui.conversationpicker.model.TargetUiState
@@ -19,8 +17,8 @@ internal fun TargetUiState.avatarContent(): TargetAvatarContent {
 
     return TargetAvatarContent(
         fallbackIcon = when {
-            isGroup -> Icons.Default.Group
-            else -> Icons.Default.Person
+            isGroup -> PlaitVector.People
+            else -> PlaitVector.Person
         },
         fallbackLabel = when {
             isGroup -> null

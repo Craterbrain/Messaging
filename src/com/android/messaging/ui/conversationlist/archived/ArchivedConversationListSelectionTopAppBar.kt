@@ -1,12 +1,7 @@
 package com.android.messaging.ui.conversationlist.archived
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -18,6 +13,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.conversationlist.archived.model.ArchivedConversationListAction as Action
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -44,22 +41,22 @@ internal fun ArchivedConversationListSelectionTopAppBar(
             )
         },
         navigationIcon = {
-            IconButton(onClick = { onAction(Action.SelectionCleared) }) {
+            TileIconButton(onClick = { onAction(Action.SelectionCleared) }) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PlaitVector.Close,
                     contentDescription = stringResource(R.string.close_selection),
                 )
             }
         },
         actions = {
             SelectionActionButton(
-                imageVector = Icons.Filled.Unarchive,
+                imageVector = PlaitVector.Unarchive,
                 labelResId = R.string.action_unarchive,
                 onClick = { onAction(Action.UnarchiveSelectedClicked) },
             )
 
             SelectionActionButton(
-                imageVector = Icons.Filled.Delete,
+                imageVector = PlaitVector.Delete,
                 labelResId = R.string.action_delete,
                 onClick = onDeleteClick,
             )
@@ -73,7 +70,7 @@ private fun SelectionActionButton(
     labelResId: Int,
     onClick: () -> Unit,
 ) {
-    IconButton(onClick = onClick) {
+    TileIconButton(onClick = onClick) {
         Icon(
             imageVector = imageVector,
             contentDescription = stringResource(labelResId),

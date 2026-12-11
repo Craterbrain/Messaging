@@ -4,9 +4,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -27,6 +24,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.core.MessagingPreviewColumn
 
 private val PrimaryActionButtonShape = RoundedCornerShape(size = 16.dp)
@@ -170,7 +168,7 @@ private fun PrimaryActionButtonPreview() {
             PrimaryActionButton(
                 text = "Start chat",
                 onClick = {},
-                leadingIcon = Icons.AutoMirrored.Rounded.Chat,
+                leadingIcon = PlaitVector.Message,
             )
 
             Spacer(modifier = Modifier.size(size = 12.dp))
@@ -180,7 +178,7 @@ private fun PrimaryActionButtonPreview() {
                 onClick = {},
                 isLoading = true,
                 expanded = false,
-                leadingIcon = Icons.AutoMirrored.Rounded.Chat,
+                leadingIcon = PlaitVector.Message,
             )
 
             Spacer(modifier = Modifier.size(size = 12.dp))
@@ -188,7 +186,7 @@ private fun PrimaryActionButtonPreview() {
             PrimaryActionButton(
                 text = "Start chat",
                 onClick = {},
-                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
+                trailingIcon = PlaitVector.Forward,
             )
         }
     }

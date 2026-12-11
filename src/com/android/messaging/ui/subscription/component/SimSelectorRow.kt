@@ -8,10 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +28,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.DropdownMenu
 import com.android.messaging.data.conversation.model.ParticipantId
 import com.android.messaging.ui.core.MessagingPreviewColumn
 import com.android.messaging.ui.subscription.model.SimOptionUiModel
@@ -132,7 +130,7 @@ private fun SimSelectorChip(
         )
 
         Icon(
-            imageVector = Icons.Rounded.ArrowDropDown,
+            imageVector = PlaitVector.ArrowDropDown,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -196,7 +194,7 @@ private fun SimSelectorDropdownItem(
         trailingIcon = {
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Rounded.Check,
+                    imageVector = PlaitVector.Check,
                     contentDescription = selectedContentDescription,
                     tint = MaterialTheme.colorScheme.primary,
                 )

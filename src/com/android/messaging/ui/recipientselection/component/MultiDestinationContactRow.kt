@@ -25,8 +25,6 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,6 +44,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.selection.SelectionAnimatedVisibility
 import com.android.messaging.ui.common.components.selection.SelectionListTrailingIndicator
 import com.android.messaging.ui.common.components.selection.animateSelectionContainerColor
@@ -313,7 +312,7 @@ private fun DestinationCheckBadge() {
     ) {
         Icon(
             modifier = Modifier.fillMaxSize(fraction = 0.6f),
-            imageVector = Icons.Rounded.Check,
+            imageVector = PlaitVector.Check,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onPrimary,
         )

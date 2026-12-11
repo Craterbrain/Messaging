@@ -5,14 +5,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.ui.common.components.PrimaryActionButton
@@ -65,7 +64,7 @@ internal fun ConversationListContent(
                         PrimaryActionButton(
                             text = stringResource(R.string.conversation_list_start_chat),
                             onClick = { onAction(Action.StartChatClicked) },
-                            leadingIcon = Icons.AutoMirrored.Rounded.Chat,
+                            leadingIcon = PlaitVector.Message,
                         )
                     },
                 )
