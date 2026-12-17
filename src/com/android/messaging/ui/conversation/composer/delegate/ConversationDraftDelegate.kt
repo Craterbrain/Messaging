@@ -297,7 +297,7 @@ internal class ConversationDraftDelegateImpl @Inject constructor(
             emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_text_only))
             return
         }
-        if (checkConversationActionRequirements() != ConversationActionRequirementsResult.Ready) {
+        if (checkConversationActionRequirements(requiresPreferredSmsSim = true) != ConversationActionRequirementsResult.Ready) {
             emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_unavailable))
             return
         }

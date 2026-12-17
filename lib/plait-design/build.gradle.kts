@@ -11,7 +11,11 @@ require(designSource.isDirectory) { "plait-design not found at $designSource (se
 
 android {
     namespace = "app.plait.design"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         minSdk = 36
     }
@@ -43,11 +47,12 @@ dependencies {
     implementation(libs.kotlinx.serialization.core)
 
     constraints {
+        implementation("androidx.annotation:annotation:1.11.0")
         implementation("androidx.annotation:annotation-experimental:1.5.1")
         implementation("androidx.navigationevent:navigationevent:1.1.1")
         implementation("androidx.navigationevent:navigationevent-compose:1.1.1")
-        implementation("androidx.fragment:fragment:1.6.1")
+        implementation("androidx.fragment:fragment:1.9.1")
         implementation("androidx.profileinstaller:profileinstaller:1.4.1")
-        implementation("androidx.tracing:tracing:1.3.0")
+        implementation("androidx.tracing:tracing:2.0.0")
     }
 }
