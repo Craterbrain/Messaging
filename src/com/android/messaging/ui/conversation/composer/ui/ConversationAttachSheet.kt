@@ -60,7 +60,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** PlaitOS: what the attach sheet can do. Gallery and Camera open the existing media picker (camera and photos). */
-internal enum class AttachAction { Gallery, Camera, Files, Voice, Contact, Location, Notes, Schedule }
+internal enum class AttachAction { Gallery, Camera, Gifs, Stickers, Files, Voice, Contact, Location, Notes, Schedule, SelfieGif }
 
 /**
  * PlaitOS: the result launchers for the attach sheet's own actions (files, GIFs, stickers, notes, location). They live
@@ -71,6 +71,9 @@ internal class AttachLaunchers(
     val pickNote: () -> Unit,
     val shareLocation: () -> Unit,
     val takePhoto: () -> Unit,
+    val selfieGif: () -> Unit,
+    val selectSticker: () -> Unit,
+    val selectGif: () -> Unit,
 )
 
 @Composable
@@ -145,7 +148,29 @@ internal fun rememberAttachLaunchers(
         if (granted.values.any { it }) sendCurrentLocation() else toast(context, R.string.plait_attach_location_denied)
     }
 
+    var showSelfie by rememberSaveable { mutableStateOf(false) }
+    val selfiePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) showSelfie = true else toast(context, R.string.plait_selfie_failed)
+    }
+    if (showSelfie) SelfieGifDialog(onAttachContentUris) { showSelfie = false }
+    var showStickers by rememberSaveable { mutableStateOf(false) }
+    if (showStickers) {
+        LocalStickerPicker(
+            onPickImage = { mediaLauncher.launch(arrayOf("image/webp", "image/png", "image/gif")) },
+            onAttach = onAttachContentUris,
+            onDismiss = { showStickers = false },
+        )
+    }
+
+    var showGifs by rememberSaveable { mutableStateOf(false) }
+    if (showGifs) GifPicker(onAttachContentUris) { showGifs = false }
     return AttachLaunchers(
+        selectGif = { showGifs = true },
+        selectSticker = { showStickers = true },
+        selfieGif = {
+            if (context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) showSelfie = true
+            else selfiePermission.launch(Manifest.permission.CAMERA)
+        },
         takePhoto = {
             if (context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCamera()
             else cameraPermission.launch(Manifest.permission.CAMERA)
@@ -177,12 +202,15 @@ internal fun ConversationAttachSheet(
     val tiles = listOf(
         AttachTile(AttachAction.Gallery, PlaitVector.PhotoLibrary, R.string.plait_attach_gallery),
         AttachTile(AttachAction.Camera, PlaitVector.Camera, R.string.plait_attach_camera),
+        AttachTile(AttachAction.Gifs, PlaitVector.Gif, R.string.plait_attach_gifs),
+        AttachTile(AttachAction.Stickers, PlaitVector.Emoji, R.string.plait_attach_stickers),
         AttachTile(AttachAction.Files, PlaitVector.Attach, R.string.plait_attach_files),
         AttachTile(AttachAction.Voice, PlaitVector.Mic, R.string.mediapicker_audio_title, isAudioRecordActionEnabled),
         AttachTile(AttachAction.Contact, PlaitVector.Person, R.string.mediapicker_contact_title),
         AttachTile(AttachAction.Location, PlaitVector.Location, R.string.plait_attach_location),
         AttachTile(AttachAction.Notes, PlaitVector.EditNote, R.string.plait_attach_notes),
         AttachTile(AttachAction.Schedule, PlaitVector.Clock, R.string.plait_schedule_title),
+        AttachTile(AttachAction.SelfieGif, PlaitVector.Face, R.string.plait_selfie_gif),
     ).filter { showSchedule || it.action != AttachAction.Schedule }
     Popup(
         popupPositionProvider = AboveAnchorFullWidth,

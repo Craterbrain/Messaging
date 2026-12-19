@@ -65,6 +65,8 @@ public class GifTranscoder {
         return success;
     }
 
+    public static native boolean encodeBurst(String path, int[] pixels, int size, int frameCount);
+
     private static native boolean transcodeInternal(String filePath, String outFilePath);
 
     /**

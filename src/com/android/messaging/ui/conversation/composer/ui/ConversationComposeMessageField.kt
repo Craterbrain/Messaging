@@ -107,9 +107,12 @@ internal fun ConversationComposeAttachmentMenu(
                         AttachAction.Voice -> onAudioAttachClick()
                         AttachAction.Contact -> onContactAttachClick()
                         AttachAction.Files -> launchers.pickMedia(arrayOf("image/*", "video/*"))
+                        AttachAction.Gifs -> launchers.selectGif()
+                        AttachAction.Stickers -> launchers.selectSticker()
                         AttachAction.Location -> launchers.shareLocation()
                         AttachAction.Notes -> launchers.pickNote()
                         AttachAction.Schedule -> onScheduleClick?.invoke()
+                        AttachAction.SelfieGif -> launchers.selfieGif()
                     }
                 },
             )

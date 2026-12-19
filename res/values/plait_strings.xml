@@ -3,6 +3,8 @@
 <resources>
     <string name="plait_attach_gallery">Gallery</string>
     <string name="plait_attach_camera">Camera</string>
+    <string name="plait_attach_gifs">GIFs</string>
+    <string name="plait_attach_stickers">Stickers</string>
     <string name="plait_attach_files">Files</string>
     <string name="plait_attach_location">Location</string>
     <string name="plait_attach_notes">Notes</string>
@@ -11,5 +13,17 @@
     <string name="plait_attach_note_failed">Couldn\'t read that note.</string>
     <string name="plait_schedule_title">Schedule send</string>
     <string name="plait_attach_camera_failed">Could not open the camera</string>
+    <string name="plait_selfie_gif">Selfie GIF</string>
+    <string name="plait_selfie_record">Capture GIF</string>
+    <string name="plait_selfie_recording">Capturing…</string>
+    <string name="plait_selfie_failed">Could not make a selfie GIF for MMS</string>
+    <string name="plait_sticker_empty">Choose a folder containing PNG, WebP, or GIF stickers.</string>
+    <string name="plait_sticker_unavailable">The sticker folder could not be opened.</string>
+    <string name="plait_sticker_select_folder">Choose sticker folder</string>
+    <string name="plait_sticker_select_file">Choose image file</string>
+    <string name="plait_gif_recent">Recent GIFs</string>
+    <string name="plait_gif_local">Choose GIF from device</string>
+    <string name="plait_gif_external_detail">Search on GIPHY in your browser, then save a GIF to attach it here.</string>
+    <string name="plait_gif_external">Open GIPHY</string>
     <string name="plait_schedule_next">Scheduled for %1$s</string>
 </resources>
