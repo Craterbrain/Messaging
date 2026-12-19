@@ -113,6 +113,9 @@ internal interface ConversationScreenModel :
     fun onSimSelected(selfParticipantId: ParticipantId)
 
     fun onMessageTextChanged(text: String, textRevision: Int)
+
+    /** PlaitOS: adds [text] to the message being written (a location, a note). */
+    fun onAppendMessageText(text: String)
     fun tryStartAddingAttachment(): Boolean
     fun onAudioRecordingStart(isLocked: Boolean)
     fun onAudioRecordingLock(): Boolean
@@ -620,6 +623,10 @@ internal class ConversationViewModel @Inject constructor(
             conversationId = conversationId,
             selfId = selfParticipantId,
         )
+    }
+
+    override fun onAppendMessageText(text: String) {
+        conversationDraftDelegate.appendMessageText(text = text)
     }
 
     override fun onMessageTextChanged(text: String, textRevision: Int) {

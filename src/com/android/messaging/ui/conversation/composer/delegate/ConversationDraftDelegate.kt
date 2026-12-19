@@ -63,6 +63,9 @@ internal interface ConversationDraftDelegate : ConversationScreenDelegate<Conver
 
     fun onMessageTextChanged(messageText: String, messageTextRevision: Int)
 
+    /** PlaitOS: see [ConversationDraftEditorDelegate.appendMessageText]. */
+    fun appendMessageText(text: String)
+
     fun onSubjectTextChanged(subjectText: String)
 
     fun showSubjectDialog()
@@ -169,6 +172,10 @@ internal class ConversationDraftDelegateImpl @Inject constructor(
             scope = scope,
             conversationIdFlow = conversationIdFlow,
         )
+    }
+
+    override fun appendMessageText(text: String) {
+        conversationDraftEditorDelegate.appendMessageText(text = text)
     }
 
     override fun onMessageTextChanged(messageText: String, messageTextRevision: Int) {

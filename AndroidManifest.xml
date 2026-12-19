@@ -18,6 +18,9 @@
     android:installLocation="internalOnly">
 
     <!-- Application holds CPU wakelock while working in background -->
+    <!-- PlaitOS: the attach sheet's one-time Location: sent as text, never shared in the background -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Application needs SMS/MMS permissions -->
     <uses-permission android:name="android.permission.READ_SMS"/>

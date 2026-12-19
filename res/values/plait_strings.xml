@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PlaitOS: the attach sheet (PlaitOS unified look). English only for now. -->
+<resources>
+    <string name="plait_attach_gallery">Gallery</string>
+    <string name="plait_attach_camera">Camera</string>
+    <string name="plait_attach_files">Files</string>
+    <string name="plait_attach_location">Location</string>
+    <string name="plait_attach_notes">Notes</string>
+    <string name="plait_attach_location_failed">Couldn\'t get your location. Turn on location and try again.</string>
+    <string name="plait_attach_location_denied">Location permission is needed to send your location.</string>
+    <string name="plait_attach_note_failed">Couldn\'t read that note.</string>
+    <string name="plait_schedule_title">Schedule send</string>
+    <string name="plait_attach_camera_failed">Could not open the camera</string>
+    <string name="plait_schedule_next">Scheduled for %1$s</string>
+</resources>

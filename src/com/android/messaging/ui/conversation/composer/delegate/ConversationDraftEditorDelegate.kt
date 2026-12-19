@@ -33,6 +33,9 @@ internal interface ConversationDraftEditorDelegate {
 
     fun onMessageTextChanged(messageText: String, messageTextRevision: Int)
 
+    /** PlaitOS: adds [text] to the draft's message (a new line when there is text already), e.g. a location or a note. */
+    fun appendMessageText(text: String)
+
     fun onSubjectTextChanged(subjectText: String)
 
     fun onSelfParticipantIdChanged(
@@ -134,6 +137,15 @@ internal class ConversationDraftEditorDelegateImpl @Inject constructor(
                 messageTextRevision -> currentDraftEditorState.withMessageText(messageText)
                 else -> currentDraftEditorState
             }
+        }
+    }
+
+    override fun appendMessageText(text: String) {
+        if (text.isBlank()) return
+        // Not a field edit, so the revision moves on and the message field shows the new text
+        updateDraftEditorState { currentDraftEditorState ->
+            val existing = currentDraftEditorState.effectiveDraft.messageText.trimEnd()
+            currentDraftEditorState.withMessageText(if (existing.isEmpty()) text else "$existing\n$text")
         }
     }
 

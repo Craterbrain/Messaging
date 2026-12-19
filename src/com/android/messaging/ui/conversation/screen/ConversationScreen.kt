@@ -311,6 +311,8 @@ private fun ConversationScreenBottomBar(
         messageFieldFocusRequester = messageFieldFocusRequester,
         onContactAttachClick = onOpenContactPicker,
         onMediaPickerClick = onOpenMediaPicker,
+        onAttachContentUris = screenModel::onPhotoPickerMediaSelected,
+        onAppendMessageText = screenModel::onAppendMessageText,
         onMessageTextChange = screenModel::onMessageTextChanged,
         onPendingAttachmentRemove = screenModel::onRemovePendingAttachment,
         onResolvedAttachmentClick = screenModel::onAttachmentClicked,
