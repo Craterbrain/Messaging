@@ -130,6 +130,15 @@ android {
     }
 
     buildTypes {
+        create("screenshot") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".screenshot"
+            matchingFallbacks += listOf("debug")
+            enableUnitTestCoverage = false
+            enableAndroidTestCoverage = false
+            resValue("string", "app_name", "Messaging (Screenshot)")
+        }
+
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -221,6 +230,7 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("debug")
 }
 
 dependencies {
+    implementation(project(":lib:plait-design"))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.compose)
