@@ -51,6 +51,7 @@
         <service android:name=".datamodel.NoConfirmationSmsSendService" tools:node="remove" />
         <activity android:name=".ui.classzero.ClassZeroActivity" tools:node="remove" />
         <receiver android:name=".receiver.StorageStatusReceiver" tools:node="remove" />
+        <receiver android:name=".plait.schedule.ScheduledSendReceiver" tools:node="remove" />
         <receiver android:name=".receiver.BootAndPackageReplacedReceiver" tools:node="remove" />
         <receiver android:name=".receiver.NotificationReceiver" tools:node="remove" />
         <receiver android:name=".receiver.ConversationReadReceiver" tools:node="remove" />

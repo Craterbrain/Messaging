@@ -126,6 +126,7 @@ internal interface ConversationScreenModel :
         captionText: String,
     )
 
+    fun onScheduleSend(context: android.content.Context, at: Long) {}
     fun onSendClick()
     fun dismissAttachmentLimitWarning()
     fun sendAnywayAfterAttachmentLimitWarning()
@@ -690,6 +691,10 @@ internal class ConversationViewModel @Inject constructor(
             contentUri = contentUri,
             captionText = captionText,
         )
+    }
+
+    override fun onScheduleSend(context: android.content.Context, at: Long) {
+        conversationDraftDelegate.scheduleSend(context, at)
     }
 
     override fun onSendClick() {

@@ -47,6 +47,8 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- PlaitOS: scheduled messages go out at the chosen minute -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CELL_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
@@ -329,6 +331,10 @@
                 <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
             </intent-filter>
         </receiver>
+
+        <!-- PlaitOS: sends a scheduled message when its alarm fires (only this app's own alarms reach it) -->
+        <receiver android:name=".plait.schedule.ScheduledSendReceiver"
+            android:exported="false" />
 
         <receiver android:name=".receiver.BootAndPackageReplacedReceiver"
             android:exported="true">

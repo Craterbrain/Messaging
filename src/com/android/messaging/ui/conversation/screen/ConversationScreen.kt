@@ -1,5 +1,6 @@
 package com.android.messaging.ui.conversation.screen
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -165,6 +166,7 @@ internal fun ConversationScreenScaffold(
         },
         bottomBar = {
             ConversationScreenBottomBar(
+                conversationId = conversationId,
                 uiState = uiState,
                 isMediaPickerOpen = isMediaPickerOpen,
                 messageFieldFocusRequester = messageFieldFocusRequester,
@@ -286,6 +288,7 @@ private fun ConversationScreenTopBar(
 
 @Composable
 private fun ConversationScreenBottomBar(
+    conversationId: ConversationId?,
     uiState: ConversationScreenScaffoldUiState,
     isMediaPickerOpen: Boolean,
     messageFieldFocusRequester: FocusRequester,
@@ -306,27 +309,44 @@ private fun ConversationScreenBottomBar(
         return
     }
 
-    ConversationComposerSection(
-        uiState = uiState.composer,
-        messageFieldFocusRequester = messageFieldFocusRequester,
-        onContactAttachClick = onOpenContactPicker,
-        onMediaPickerClick = onOpenMediaPicker,
-        onAttachContentUris = screenModel::onPhotoPickerMediaSelected,
-        onAppendMessageText = screenModel::onAppendMessageText,
-        onMessageTextChange = screenModel::onMessageTextChanged,
-        onPendingAttachmentRemove = screenModel::onRemovePendingAttachment,
-        onResolvedAttachmentClick = screenModel::onAttachmentClicked,
-        onResolvedAttachmentRemove = screenModel::onRemoveResolvedAttachment,
-        onAudioRecordingStartRequest = onAudioRecordingStartRequest,
-        onLockedAudioRecordingStartRequest = onLockedAudioRecordingStartRequest,
-        onAudioRecordingFinish = screenModel::onAudioRecordingFinish,
-        onAudioRecordingLock = screenModel::onAudioRecordingLock,
-        onAudioRecordingCancel = screenModel::onAudioRecordingCancel,
-        onSendClick = screenModel::onSendClick,
-        onSendActionLongClick = onSendActionLongClick,
-        onSubjectChipClick = screenModel::onShowSubjectFieldClick,
-        onSubjectChipClear = screenModel::onSubjectChipClear,
-    )
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val schedule = remember(conversationId) { mutableStateOf(false) }
+    if (schedule.value && conversationId != null) {
+        com.android.messaging.plait.schedule.ScheduleDialog(
+            conversationId = conversationId.value,
+            canSchedule = uiState.composer.isSendEnabled && uiState.composer.attachments.isEmpty(),
+            onSchedule = { screenModel.onScheduleSend(context, it) },
+            onDismiss = { schedule.value = false },
+        )
+    }
+
+    Column {
+        if (conversationId != null) {
+            com.android.messaging.plait.schedule.ScheduledMessagesSummary(conversationId.value) { schedule.value = true }
+        }
+        ConversationComposerSection(
+            uiState = uiState.composer,
+            messageFieldFocusRequester = messageFieldFocusRequester,
+            onContactAttachClick = onOpenContactPicker,
+            onMediaPickerClick = onOpenMediaPicker,
+            onAttachContentUris = screenModel::onPhotoPickerMediaSelected,
+            onAppendMessageText = screenModel::onAppendMessageText,
+            onScheduleClick = if (conversationId != null) ({ schedule.value = true }) else null,
+            onMessageTextChange = screenModel::onMessageTextChanged,
+            onPendingAttachmentRemove = screenModel::onRemovePendingAttachment,
+            onResolvedAttachmentClick = screenModel::onAttachmentClicked,
+            onResolvedAttachmentRemove = screenModel::onRemoveResolvedAttachment,
+            onAudioRecordingStartRequest = onAudioRecordingStartRequest,
+            onLockedAudioRecordingStartRequest = onLockedAudioRecordingStartRequest,
+            onAudioRecordingFinish = screenModel::onAudioRecordingFinish,
+            onAudioRecordingLock = screenModel::onAudioRecordingLock,
+            onAudioRecordingCancel = screenModel::onAudioRecordingCancel,
+            onSendClick = screenModel::onSendClick,
+            onSendActionLongClick = onSendActionLongClick,
+            onSubjectChipClick = screenModel::onShowSubjectFieldClick,
+            onSubjectChipClear = screenModel::onSubjectChipClear,
+        )
+    }
 }
 
 @Composable

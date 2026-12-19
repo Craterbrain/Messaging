@@ -12,6 +12,16 @@
     <string name="plait_attach_location_denied">Location permission is needed to send your location.</string>
     <string name="plait_attach_note_failed">Couldn\'t read that note.</string>
     <string name="plait_schedule_title">Schedule send</string>
+    <string name="plait_schedule_text_only">Write a message without attachments to schedule it.</string>
+    <string name="plait_schedule_unavailable">Set Messages as the default SMS app and check your SIM before scheduling.</string>
+    <string name="plait_schedule_saved">Message scheduled</string>
+    <string name="plait_schedule_failed">Could not schedule the message</string>
+    <string name="plait_schedule_choose">Choose date and time</string>
+    <string name="plait_schedule_pending">Scheduled messages</string>
+    <string name="plait_schedule_retry">Retry</string>
+    <string name="plait_schedule_retry_status">Sending could not be confirmed. Check the conversation before retrying.</string>
+    <string name="plait_schedule_remove">Remove</string>
+    <string name="plait_schedule_future">Choose a time in the future.</string>
     <string name="plait_attach_camera_failed">Could not open the camera</string>
     <string name="plait_selfie_gif">Selfie GIF</string>
     <string name="plait_selfie_record">Capture GIF</string>

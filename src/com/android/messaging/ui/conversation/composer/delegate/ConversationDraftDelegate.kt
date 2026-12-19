@@ -106,6 +106,8 @@ internal interface ConversationDraftDelegate : ConversationScreenDelegate<Conver
         captionText: String,
     )
 
+    fun scheduleSend(context: android.content.Context, at: Long) {}
+
     fun onSendClick()
 
     fun dismissAttachmentLimitWarning()
@@ -286,6 +288,39 @@ internal class ConversationDraftDelegateImpl @Inject constructor(
             contentUri = contentUri,
             captionText = captionText,
         )
+    }
+
+    override fun scheduleSend(context: android.content.Context, at: Long) {
+        val scope = boundScope ?: return
+        val request = conversationDraftEditorDelegate.createSendRequestOrNull()
+        if (request == null || request.draft.attachments.isNotEmpty()) {
+            emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_text_only))
+            return
+        }
+        if (checkConversationActionRequirements(requiresPreferredSmsSim = true) != ConversationActionRequirementsResult.Ready) {
+            emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_unavailable))
+            return
+        }
+        if (!conversationDraftEditorDelegate.markSendingForSendRequest(request)) return
+        val app = context.applicationContext
+        scope.launch {
+            try {
+                withContext(kotlinx.coroutines.NonCancellable + kotlinx.coroutines.Dispatchers.IO) {
+                    com.android.messaging.plait.schedule.ScheduledSend.add(
+                        app, request.conversationId.value, request.draft.messageText, request.draft.subjectText,
+                        at, request.draft.selfParticipantId?.value,
+                    )
+                }
+                conversationDraftEditorDelegate.clearConversationDraftAfterSend(request)
+                emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_saved))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: RuntimeException) {
+                emitEffect(ConversationScreenEffect.ShowMessage(R.string.plait_schedule_failed))
+            } finally {
+                conversationDraftEditorDelegate.markConversationDraftAsIdle(request.conversationId)
+            }
+        }
     }
 
     override fun onSendClick() {

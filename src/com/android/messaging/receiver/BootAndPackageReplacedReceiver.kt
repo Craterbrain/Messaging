@@ -32,6 +32,9 @@ class BootAndPackageReplacedReceiver : BroadcastReceiver() {
         )
 
         UpdateMessageNotificationAction.updateMessageNotification()
+
+        // PlaitOS: alarms do not survive a reboot or an app update; set the scheduled messages' again
+        com.android.messaging.plait.schedule.ScheduledSend.rearmAll(context)
         BugleApplication.updateAppConfig(context)
     }
 }
