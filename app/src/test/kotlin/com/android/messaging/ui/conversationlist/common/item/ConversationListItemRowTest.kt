@@ -58,6 +58,7 @@ internal class ConversationListItemRowTest {
         assertColorEquals(expected = colorScheme.secondaryContainer, actual = rowColor)
         assertNotEquals(colorScheme.surfaceContainerLow.toArgb(), rowColor.toArgb())
         assertNotEquals(colorScheme.background.toArgb(), rowColor.toArgb())
+        assertNotEquals(colorScheme.surfaceContainer.toArgb(), rowColor.toArgb())
     }
 
     @Test
@@ -72,6 +73,7 @@ internal class ConversationListItemRowTest {
         assertColorEquals(expected = colorScheme.secondaryContainer, actual = rowColor)
         assertNotEquals(colorScheme.surfaceContainerLow.toArgb(), rowColor.toArgb())
         assertNotEquals(colorScheme.background.toArgb(), rowColor.toArgb())
+        assertNotEquals(colorScheme.surfaceContainer.toArgb(), rowColor.toArgb())
     }
 
     @Test
@@ -85,23 +87,23 @@ internal class ConversationListItemRowTest {
     }
 
     @Test
-    fun plainRow_inListDetailPane_usesBackground() {
+    fun plainRow_inListDetailPane_usesPlaitSurfaceContainer() {
         val colorScheme = setRow(
             item = rowItem(),
             isListDetailPane = true,
         )
 
-        assertColorEquals(expected = colorScheme.background, actual = rowContainerColor())
+        assertColorEquals(expected = colorScheme.surfaceContainer, actual = rowContainerColor())
     }
 
     @Test
-    fun selectedRow_inSinglePane_keepsSurfaceContainerLow() {
+    fun selectedRow_inSinglePane_usesPlaitSurfaceContainerHighest() {
         val colorScheme = setRow(
             item = rowItem(isSelected = true),
             isListDetailPane = false,
         )
 
-        assertColorEquals(expected = colorScheme.surfaceContainerLow, actual = rowContainerColor())
+        assertColorEquals(expected = colorScheme.surfaceContainerHighest, actual = rowContainerColor())
     }
 
     private fun setRow(

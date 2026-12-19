@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Error
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,6 +20,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversationlist.model.ConversationListMessageStatus
 import com.android.messaging.ui.common.components.TextWithTrailingContent
@@ -132,7 +131,7 @@ private fun ConversationListItemFailedInlineIcon(
 @Composable
 private fun ConversationListItemFailedIcon() {
     Icon(
-        imageVector = Icons.Default.Error,
+        imageVector = PlaitVector.Error,
         contentDescription = null,
         modifier = Modifier.size(ItemBadgeIconSize),
         tint = MaterialTheme.colorScheme.error,

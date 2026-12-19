@@ -36,6 +36,7 @@ import com.android.messaging.data.appsettings.model.LinkOpeningMode
 import com.android.messaging.ui.appsettings.common.SettingsClickableItem
 import com.android.messaging.ui.appsettings.common.SettingsSwitchItem
 import com.android.messaging.ui.appsettings.common.SettingsTopAppBar
+import com.android.messaging.ui.appsettings.common.settingsGroup
 import com.android.messaging.ui.appsettings.general.model.AppSettingsAction as Action
 import com.android.messaging.ui.appsettings.general.model.AppSettingsUiState
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -65,22 +66,24 @@ internal fun PrivacySettingsScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = contentPadding,
         ) {
-            item(key = "link_opening") {
-                SettingsClickableItem(
-                    title = stringResource(R.string.link_opening_pref_title),
-                    summary = stringResource(appSettings.linkOpeningMode.titleResId()),
-                    onClick = { showLinkOpeningDialog = true },
-                )
-            }
-            item(key = "youtube_link_previews") {
-                SettingsSwitchItem(
-                    title = stringResource(R.string.youtube_link_previews_pref_title),
-                    summary = stringResource(R.string.youtube_link_previews_pref_summary),
-                    checked = appSettings.youTubeLinkPreviewsEnabled,
-                    onCheckedChange = {
-                        onAction(Action.YouTubeLinkPreviewsChanged(it))
-                    },
-                )
+            settingsGroup(key = "privacy_settings") {
+                row {
+                    SettingsClickableItem(
+                        title = stringResource(R.string.link_opening_pref_title),
+                        summary = stringResource(appSettings.linkOpeningMode.titleResId()),
+                        onClick = { showLinkOpeningDialog = true },
+                    )
+                }
+                row {
+                    SettingsSwitchItem(
+                        title = stringResource(R.string.youtube_link_previews_pref_title),
+                        summary = stringResource(R.string.youtube_link_previews_pref_summary),
+                        checked = appSettings.youTubeLinkPreviewsEnabled,
+                        onCheckedChange = {
+                            onAction(Action.YouTubeLinkPreviewsChanged(it))
+                        },
+                    )
+                }
             }
         }
     }

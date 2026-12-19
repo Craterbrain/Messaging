@@ -4,9 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversation.model.ParticipantId
@@ -47,7 +45,7 @@ internal fun BlockedParticipantItem(
     modifier: Modifier = Modifier,
 ) {
     var showQuickActions by remember { mutableStateOf(false) }
-    val fallbackIcon = Icons.Default.Person
+    val fallbackIcon = PlaitVector.Person
     val dismissPopup = { showQuickActions = false }
     val onAvatarClick = {
         when {
@@ -215,7 +213,7 @@ private fun BlockedParticipantAvatarWithQuickActions(
 private fun UnblockButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(
-            imageVector = Icons.Outlined.PersonRemove,
+            imageVector = PlaitVector.PersonRemove,
             contentDescription = stringResource(R.string.tap_to_unblock_message),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

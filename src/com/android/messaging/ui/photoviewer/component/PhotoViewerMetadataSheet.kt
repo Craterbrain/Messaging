@@ -11,12 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -30,6 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.Button
+import app.plait.design.m3.FilledTonalButton
 import com.android.messaging.R
 import com.android.messaging.data.media.model.PhotoViewerItem
 import com.android.messaging.ui.common.components.bottomBarInsets
@@ -160,7 +158,7 @@ private fun PhotoViewerMetadataActions(
             onClick = onShareClick,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Share,
+                imageVector = PlaitVector.Share,
                 contentDescription = null,
             )
             Spacer(modifier = Modifier.width(width = 8.dp))
@@ -176,7 +174,7 @@ private fun PhotoViewerMetadataActions(
             onClick = onSaveClick,
         ) {
             Icon(
-                imageVector = Icons.Rounded.FileDownload,
+                imageVector = PlaitVector.Download,
                 contentDescription = null,
             )
             Spacer(modifier = Modifier.width(width = 8.dp))

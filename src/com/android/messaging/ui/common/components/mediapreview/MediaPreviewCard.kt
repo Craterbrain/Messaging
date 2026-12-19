@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -19,6 +17,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.attachment.MediaThumbnail
 import com.android.messaging.ui.core.MessagingPreviewColumn
 
@@ -80,7 +79,7 @@ private fun MediaPreviewVideoBadge(
     ) {
         Icon(
             modifier = Modifier.padding(all = MediaPreviewVideoBadgePadding),
-            imageVector = Icons.Rounded.PlayArrow,
+            imageVector = PlaitVector.Play,
             contentDescription = null,
             tint = Color.White,
         )

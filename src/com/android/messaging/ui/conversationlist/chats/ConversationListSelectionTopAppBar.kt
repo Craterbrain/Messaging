@@ -1,16 +1,7 @@
 package com.android.messaging.ui.conversationlist.chats
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Snooze
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -22,6 +13,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.conversationlist.chats.model.ConversationListAction as Action
 import com.android.messaging.ui.conversationlist.chats.model.SelectionActionsUiState
@@ -44,9 +37,9 @@ internal fun ConversationListSelectionTopAppBar(
             ConversationListSelectionTitle(selectedCount)
         },
         navigationIcon = {
-            IconButton(onClick = { onAction(Action.SelectionCleared) }) {
+            TileIconButton(onClick = { onAction(Action.SelectionCleared) }) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PlaitVector.Close,
                     contentDescription = stringResource(R.string.close_selection),
                 )
             }
@@ -84,13 +77,13 @@ private fun ConversationListSelectionActions(
     actions.allSelectedAreSnoozed?.let { areSnoozed ->
         when {
             areSnoozed -> SelectionActionButton(
-                imageVector = Icons.Default.NotificationsActive,
+                imageVector = PlaitVector.NotificationsActive,
                 labelResId = R.string.unsnooze_chat_setting_title,
                 onClick = { onAction(Action.UnsnoozeClicked) },
             )
 
             else -> SelectionActionButton(
-                imageVector = Icons.Default.Snooze,
+                imageVector = PlaitVector.Snooze,
                 labelResId = R.string.snooze_chat_setting_title,
                 onClick = onSnoozeClick,
             )
@@ -100,13 +93,13 @@ private fun ConversationListSelectionActions(
     actions.allSelectedArePinned?.let { arePinned ->
         when {
             arePinned -> SelectionActionButton(
-                imageVector = Icons.Outlined.PushPin,
+                imageVector = PlaitVector.PinMessage,
                 labelResId = R.string.action_unpin,
                 onClick = { onAction(Action.UnpinClicked) },
             )
 
             else -> SelectionActionButton(
-                imageVector = Icons.Filled.PushPin,
+                imageVector = PlaitVector.PinMessageFill,
                 labelResId = R.string.action_pin,
                 onClick = { onAction(Action.PinClicked) },
             )
@@ -114,13 +107,13 @@ private fun ConversationListSelectionActions(
     }
 
     SelectionActionButton(
-        imageVector = Icons.Default.Archive,
+        imageVector = PlaitVector.Archive,
         labelResId = R.string.action_archive,
         onClick = { onAction(Action.ArchiveClicked) },
     )
 
     SelectionActionButton(
-        imageVector = Icons.Default.Delete,
+        imageVector = PlaitVector.Delete,
         labelResId = R.string.action_delete,
         onClick = onDeleteClick,
     )
@@ -190,7 +183,7 @@ private fun SelectionActionButton(
     labelResId: Int,
     onClick: () -> Unit,
 ) {
-    IconButton(onClick = onClick) {
+    TileIconButton(onClick = onClick) {
         Icon(
             imageVector = imageVector,
             contentDescription = stringResource(labelResId),

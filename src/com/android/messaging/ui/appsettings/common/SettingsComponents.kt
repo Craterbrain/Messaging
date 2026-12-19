@@ -8,16 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Mms
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +21,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.SectionLabel
+import app.plait.design.SettingsGroup
+import app.plait.design.SettingsGroupScope
+import app.plait.design.TonalTile
+import app.plait.design.m3.Switch
 import com.android.messaging.ui.core.MessagingPreviewColumn
 
 private const val DISABLED_ALPHA = 0.38f
@@ -40,6 +39,20 @@ private fun contentColor(
     return when {
         enabled -> color
         else -> color.copy(alpha = DISABLED_ALPHA)
+    }
+}
+
+/** PlaitOS: one card of settings rows, with hairlines between them, as on every Plait settings page. */
+internal fun LazyListScope.settingsGroup(
+    key: String,
+    rows: SettingsGroupScope.() -> Unit,
+) {
+    item(key = key) {
+        SettingsGroup(
+            modifier = Modifier.padding(vertical = 4.dp),
+            inset = 16.dp,
+            content = rows,
+        )
     }
 }
 
@@ -70,19 +83,7 @@ internal fun SettingsCategoryHeader(
     title: String,
     modifier: Modifier = Modifier,
 ) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                start = 16.dp,
-                end = 16.dp,
-                top = 24.dp,
-                bottom = 8.dp,
-            ),
-    )
+    SectionLabel(text = title, modifier = modifier)
 }
 
 @Composable
@@ -138,15 +139,8 @@ private fun SettingsItemLayout(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = contentColor(
-                    enabled = enabled,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-            )
-            Spacer(modifier = Modifier.width(16.dp))
+            TonalTile(icon = icon, active = enabled)
+            Spacer(modifier = Modifier.width(14.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -181,12 +175,12 @@ private fun SettingsClickableItemPreview() {
             SettingsClickableItem(
                 title = "Language",
                 summary = "English",
-                icon = Icons.Default.Language,
+                icon = PlaitVector.Language,
                 onClick = {},
             )
             SettingsClickableItem(
                 title = "Notifications",
-                icon = Icons.Default.Notifications,
+                icon = PlaitVector.Notifications,
                 onClick = {},
             )
             SettingsClickableItem(
@@ -197,7 +191,7 @@ private fun SettingsClickableItemPreview() {
             SettingsClickableItem(
                 title = "Disabled item",
                 summary = "Not available",
-                icon = Icons.Default.Lock,
+                icon = PlaitVector.Lock,
                 enabled = false,
                 onClick = {},
             )
@@ -223,7 +217,7 @@ private fun SettingsSwitchItemPreview() {
             SettingsSwitchItem(
                 title = "Auto-retrieve MMS",
                 summary = "Automatically retrieve messages",
-                icon = Icons.Default.Mms,
+                icon = PlaitVector.Mms,
                 checked = true,
                 onCheckedChange = {},
             )
@@ -236,7 +230,7 @@ private fun SettingsSwitchItemPreview() {
             SettingsSwitchItem(
                 title = "Disabled option",
                 summary = "Not available",
-                icon = Icons.Default.Block,
+                icon = PlaitVector.Block,
                 checked = false,
                 enabled = false,
                 onCheckedChange = {},

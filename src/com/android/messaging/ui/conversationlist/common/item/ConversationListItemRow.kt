@@ -30,11 +30,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.data.conversationlist.model.ConversationListMessageStatus
 import com.android.messaging.ui.common.components.TwoLineListItem
 import com.android.messaging.ui.common.text.highlightedText
+import com.android.messaging.ui.common.components.LocalIsListDetailPane
 import com.android.messaging.ui.conversationlist.common.pane.listPaneHighlightedItemColor
 import com.android.messaging.ui.conversationlist.common.support.conversationListItemTestTag
 import com.android.messaging.ui.conversationlist.common.support.previewConversationListItem
@@ -54,6 +56,7 @@ internal fun ConversationListItemRow(
     titleMatchRanges: ImmutableList<IntRange> = persistentListOf(),
     isArchivedBadgeVisible: Boolean = false,
     isSelectionMode: Boolean = false,
+    shape: androidx.compose.ui.graphics.Shape? = null,
     onAvatarMessageClick: () -> Unit = {},
     onAvatarCallClick: (() -> Unit)? = null,
     onAvatarContactClick: (() -> Unit)? = null,
@@ -84,6 +87,7 @@ internal fun ConversationListItemRow(
         ),
         onLongClick = onLongClick,
         color = itemContainerColor(item),
+        shape = shape ?: androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
         contentDescription = conversationListItemContentDescription(
             item = item,
             isArchivedBadgeVisible = isArchivedBadgeVisible,
@@ -155,16 +159,16 @@ private fun ConversationListItemBadges(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.isEnterprise) {
-            ConversationListItemBadgeIcon(Icons.Default.Work)
+            ConversationListItemBadgeIcon(PlaitVector.Work)
         }
 
         when {
-            item.isMuted -> ConversationListItemBadgeIcon(Icons.Default.NotificationsOff)
-            item.isSnoozed -> ConversationListItemBadgeIcon(Icons.Default.NotificationsPaused)
+            item.isMuted -> ConversationListItemBadgeIcon(PlaitVector.NotificationsOff)
+            item.isSnoozed -> ConversationListItemBadgeIcon(PlaitVector.NotificationsPaused)
         }
 
         if (item.isPinned) {
-            ConversationListItemBadgeIcon(Icons.Default.PushPin)
+            ConversationListItemBadgeIcon(PlaitVector.PinMessageFill)
         }
 
         if (isArchivedBadgeVisible) {
@@ -278,8 +282,9 @@ private fun itemContainerColor(item: ConversationListItemUiModel): Color {
     val isHighlighted = item.isSelected || item.isOpened
 
     return when {
-        isHighlighted -> listPaneHighlightedItemColor()
-        else -> MaterialTheme.colorScheme.background
+        isHighlighted && LocalIsListDetailPane.current -> listPaneHighlightedItemColor()
+        isHighlighted -> MaterialTheme.colorScheme.surfaceContainerHighest
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
 }
 

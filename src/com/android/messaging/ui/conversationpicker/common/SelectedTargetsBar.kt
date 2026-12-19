@@ -20,9 +20,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -44,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
@@ -175,7 +173,7 @@ private fun BoxScope.SelectedTargetsProceedButton(
         ),
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Default.ArrowForward,
+            imageVector = PlaitVector.Forward,
             contentDescription = stringResource(R.string.share_selection_next),
         )
     }
@@ -250,7 +248,7 @@ private fun SelectedTargetChipAvatar(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = PlaitVector.Close,
                 contentDescription = stringResource(
                     R.string.share_selection_remove,
                     displayName,

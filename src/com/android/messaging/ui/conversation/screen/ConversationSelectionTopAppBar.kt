@@ -1,21 +1,8 @@
 package com.android.messaging.ui.conversation.screen
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Forward
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -31,6 +18,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.PlaitVector
+import app.plait.design.m3.DropdownMenu
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.MessageId
 import com.android.messaging.ui.conversation.CONVERSATION_SELECTION_OVERFLOW_BUTTON_TEST_TAG
@@ -111,11 +101,11 @@ private fun ConversationSelectionTitle(selectedMessageCount: Int) {
 
 @Composable
 private fun ConversationSelectionNavigationIcon(onDismissSelection: () -> Unit) {
-    IconButton(
+    TileIconButton(
         onClick = onDismissSelection,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             contentDescription = stringResource(
                 id = R.string.close_selection,
             ),
@@ -164,7 +154,7 @@ private fun ConversationSelectionActions(
 
 @Composable
 private fun ConversationSelectionOverflowButton(onClick: () -> Unit) {
-    IconButton(
+    TileIconButton(
         modifier = Modifier
             .testTag(
                 tag = CONVERSATION_SELECTION_OVERFLOW_BUTTON_TEST_TAG,
@@ -172,7 +162,7 @@ private fun ConversationSelectionOverflowButton(onClick: () -> Unit) {
         onClick = onClick,
     ) {
         Icon(
-            imageVector = Icons.Rounded.MoreVert,
+            imageVector = PlaitVector.MoreVert,
             contentDescription = stringResource(
                 id = R.string.more_options,
             ),
@@ -231,7 +221,7 @@ private fun ConversationSelectionActionButton(
     action: ConversationMessageAction,
     onActionClick: (ConversationMessageAction) -> Unit,
 ) {
-    IconButton(
+    TileIconButton(
         modifier = Modifier.testTag(
             tag = conversationMessageSelectionActionButtonTestTag(action = action.name),
         ),
@@ -259,14 +249,14 @@ private fun selectionActionIcon(
     action: ConversationMessageAction,
 ): ImageVector {
     return when (action) {
-        ConversationMessageAction.Copy -> Icons.Rounded.ContentCopy
-        ConversationMessageAction.Delete -> Icons.Rounded.Delete
-        ConversationMessageAction.Details -> Icons.Rounded.Info
-        ConversationMessageAction.Download -> Icons.Rounded.FileDownload
-        ConversationMessageAction.Forward -> Icons.AutoMirrored.Rounded.Forward
-        ConversationMessageAction.Resend -> Icons.AutoMirrored.Rounded.Send
-        ConversationMessageAction.SaveAttachment -> Icons.Rounded.Save
-        ConversationMessageAction.Share -> Icons.Rounded.Share
+        ConversationMessageAction.Copy -> PlaitVector.Copy
+        ConversationMessageAction.Delete -> PlaitVector.Delete
+        ConversationMessageAction.Details -> PlaitVector.Info
+        ConversationMessageAction.Download -> PlaitVector.Download
+        ConversationMessageAction.Forward -> PlaitVector.ForwardMessage
+        ConversationMessageAction.Resend -> PlaitVector.Send
+        ConversationMessageAction.SaveAttachment -> PlaitVector.Save
+        ConversationMessageAction.Share -> PlaitVector.Share
     }
 }
 

@@ -3,13 +3,8 @@ package com.android.messaging.ui.conversationpicker.common
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -17,6 +12,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.SearchTopAppBarField
 
@@ -88,9 +85,9 @@ internal fun PickerReviewTopAppBar(
             )
         },
         navigationIcon = {
-            IconButton(onClick = onBack) {
+            TileIconButton(onClick = onBack) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                    imageVector = PlaitVector.Back,
                     contentDescription = stringResource(R.string.share_cancel),
                 )
             }
@@ -157,8 +154,8 @@ private fun PickerNavigationIcon(
     }
 
     val imageVector = when {
-        inSelectionMode && !isSearchActive -> Icons.Default.Close
-        else -> Icons.AutoMirrored.Default.ArrowBack
+        inSelectionMode && !isSearchActive -> PlaitVector.Close
+        else -> PlaitVector.Back
     }
 
     val contentDescription = when {
@@ -166,7 +163,7 @@ private fun PickerNavigationIcon(
         else -> stringResource(R.string.share_cancel)
     }
 
-    IconButton(onClick = onClick) {
+    TileIconButton(onClick = onClick) {
         Icon(
             imageVector = imageVector,
             contentDescription = contentDescription,
@@ -183,9 +180,9 @@ private fun PickerTopAppBarActions(
 ) {
     when {
         isSearchActive && searchState.text.isNotEmpty() -> {
-            IconButton(onClick = { searchState.clearText() }) {
+            TileIconButton(onClick = { searchState.clearText() }) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = PlaitVector.Close,
                     contentDescription = stringResource(R.string.share_search_clear),
                 )
             }
@@ -196,9 +193,9 @@ private fun PickerTopAppBarActions(
         inSelectionMode -> Unit
 
         else -> {
-            IconButton(onClick = onSearchOpen) {
+            TileIconButton(onClick = onSearchOpen) {
                 Icon(
-                    imageVector = Icons.Default.Search,
+                    imageVector = PlaitVector.Search,
                     contentDescription = stringResource(R.string.share_search),
                 )
             }

@@ -12,12 +12,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,6 +27,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.Button
+import app.plait.design.m3.FilledTonalButton
 import com.android.messaging.R
 import com.android.messaging.ui.classzero.model.ClassZeroUiState
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -84,7 +83,7 @@ private fun ClassZeroHeader() {
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Sms,
+            imageVector = PlaitVector.Sms,
             contentDescription = null,
             modifier = Modifier
                 .padding(16.dp)

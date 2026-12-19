@@ -22,12 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,6 +41,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.AnchorRelativePositionProvider
 import com.android.messaging.ui.common.components.MarqueeText
@@ -266,7 +261,7 @@ private fun QuickActionsRow(
 
         onMessageClick?.let {
             QuickActionButton(
-                icon = Icons.AutoMirrored.Filled.Chat,
+                icon = PlaitVector.Message,
                 contentDescription = stringResource(R.string.action_send_message),
                 onClick = it,
                 modifier = buttonModifier,
@@ -275,7 +270,7 @@ private fun QuickActionsRow(
 
         onCallClick?.let {
             QuickActionButton(
-                icon = Icons.Default.Call,
+                icon = PlaitVector.Call,
                 contentDescription = stringResource(R.string.action_call),
                 onClick = it,
                 modifier = buttonModifier,
@@ -284,8 +279,8 @@ private fun QuickActionsRow(
 
         onContactClick?.let {
             val icon = when {
-                isContactSaved -> Icons.Default.Person
-                else -> Icons.Default.PersonAdd
+                isContactSaved -> PlaitVector.Person
+                else -> PlaitVector.PersonAdd
             }
             val labelRes = when {
                 isContactSaved -> R.string.action_contact_info
@@ -302,7 +297,7 @@ private fun QuickActionsRow(
 
         onInfoClick?.let {
             QuickActionButton(
-                icon = Icons.Default.Info,
+                icon = PlaitVector.Info,
                 contentDescription = stringResource(R.string.action_people_and_options),
                 onClick = it,
                 modifier = buttonModifier,
@@ -320,7 +315,7 @@ private fun QuickActionButton(
 ) {
     Surface(
         modifier = modifier.height(ActionRowHeight),
-        shape = RoundedCornerShape(percent = 50),
+        shape = RoundedCornerShape(size = 12.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         onClick = onClick,
     ) {
@@ -343,7 +338,7 @@ private fun ParticipantQuickActionsPopupPreview() {
             avatarUri = null,
             displayName = "This is my best friend with the longest name ever",
             subtitle = "+1 555 000 0000000 (Mobile, USA)",
-            fallbackIcon = Icons.Default.Person,
+            fallbackIcon = PlaitVector.Person,
             fallbackLabel = "T",
             colorSeedCode = null,
             onMessageClick = {},

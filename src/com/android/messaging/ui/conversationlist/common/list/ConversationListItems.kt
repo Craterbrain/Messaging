@@ -6,11 +6,12 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -92,11 +93,11 @@ internal fun ConversationListItems(
         ),
         verticalArrangement = Arrangement.spacedBy(ListVerticalSpacing),
     ) {
-        items(
+        itemsIndexed(
             items = items,
-            key = { item -> item.conversationId.value },
-            contentType = { CONVERSATION_ROW_CONTENT_TYPE },
-        ) { item ->
+            key = { _, item -> item.conversationId.value },
+            contentType = { _, _ -> CONVERSATION_ROW_CONTENT_TYPE },
+        ) { index, item ->
             val appearanceAnimationToken = appearanceTokens.tokenFor(item.conversationId)
 
             ConversationListRow(
@@ -104,6 +105,12 @@ internal fun ConversationListItems(
                 listState = listState,
                 isSelectionMode = isSelectionMode,
                 horizontalInsets = rowHorizontalInsets,
+                groupShape = RoundedCornerShape(
+                    topStart = if (index == 0) 14.dp else 6.dp,
+                    topEnd = if (index == 0) 14.dp else 6.dp,
+                    bottomStart = if (index == items.lastIndex) 14.dp else 6.dp,
+                    bottomEnd = if (index == items.lastIndex) 14.dp else 6.dp,
+                ),
                 appearanceAnimationToken = appearanceAnimationToken,
                 pinAnimationController = pinAnimationController,
                 onAppearanceAnimationFinished = {
@@ -127,6 +134,7 @@ private fun LazyItemScope.ConversationListRow(
     listState: LazyListState,
     isSelectionMode: Boolean,
     horizontalInsets: PaddingValues,
+    groupShape: RoundedCornerShape,
     appearanceAnimationToken: AppearanceAnimationToken?,
     pinAnimationController: OverlayReorderAnimationController<Model, ConversationId>?,
     onAppearanceAnimationFinished: () -> Unit,
@@ -182,6 +190,7 @@ private fun LazyItemScope.ConversationListRow(
             item = item,
             isSelectionMode = isSelectionMode,
             horizontalInsets = horizontalInsets,
+            groupShape = groupShape,
             onItemEvent = onItemEvent,
         )
     }
@@ -192,6 +201,7 @@ private fun ConversationListItemContent(
     item: Model,
     isSelectionMode: Boolean,
     horizontalInsets: PaddingValues,
+    groupShape: RoundedCornerShape,
     onItemEvent: (ConversationListItemEvent) -> Unit,
 ) {
     val destination = item.avatar.normalizedDestination
@@ -199,6 +209,7 @@ private fun ConversationListItemContent(
     ConversationListItemRow(
         item = item,
         modifier = Modifier.conversationRowHorizontalPadding(horizontalInsets),
+        shape = groupShape,
         onClick = {
             onItemEvent(ConversationListItemEvent.Clicked(item.conversationId))
         },

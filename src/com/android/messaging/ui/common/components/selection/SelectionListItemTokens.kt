@@ -4,7 +4,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
 internal object SelectionListItemTokens {
-    val cornerRadius = 18.dp
+    val cornerRadius = 14.dp
     val middleCornerRadius = 2.dp
     val avatarSize = 40.dp
     val avatarFallbackSize = 20.dp

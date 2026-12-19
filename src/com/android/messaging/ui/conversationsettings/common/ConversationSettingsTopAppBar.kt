@@ -5,14 +5,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -25,6 +19,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
 import com.android.messaging.ui.common.components.participant.participantAvatarLabel
@@ -57,9 +53,9 @@ internal fun ConversationSettingsTopAppBar(
                             scaleY = scale
                         },
                     fallbackIcon = when {
-                        isBlocked -> Icons.Default.Block
-                        participant == null -> Icons.Default.Group
-                        else -> Icons.Default.Person
+                        isBlocked -> PlaitVector.Block
+                        participant == null -> PlaitVector.People
+                        else -> PlaitVector.Person
                     },
                     fallbackSize = 20.dp,
                     fallbackLabel = participantAvatarLabel(
@@ -79,9 +75,9 @@ internal fun ConversationSettingsTopAppBar(
             }
         },
         navigationIcon = {
-            IconButton(onClick = onNavigateBack) {
+            TileIconButton(onClick = onNavigateBack) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    imageVector = PlaitVector.Back,
                     contentDescription = stringResource(R.string.back),
                 )
             }

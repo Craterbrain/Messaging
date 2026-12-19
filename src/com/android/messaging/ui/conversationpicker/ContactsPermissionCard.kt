@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Contacts
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -19,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.Button
 import com.android.messaging.R
 
 private val ContactsPermissionCardVerticalMargin = 8.dp
@@ -47,7 +46,7 @@ internal fun ContactsPermissionCard(
             verticalArrangement = Arrangement.spacedBy(ContactsPermissionContentSpacing),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Contacts,
+                imageVector = PlaitVector.Contacts,
                 contentDescription = null,
                 modifier = Modifier.size(ContactsPermissionIconSize),
                 tint = MaterialTheme.colorScheme.primary,

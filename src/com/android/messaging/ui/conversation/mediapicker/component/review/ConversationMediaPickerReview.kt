@@ -19,9 +19,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddAPhoto
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -49,6 +46,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.mediapreview.MediaPreviewBackground
 import com.android.messaging.ui.common.components.mediapreview.mediaOverlayContentColor
@@ -222,7 +220,7 @@ private fun ConversationMediaReviewTopBar(
             contentDescription = stringResource(
                 id = R.string.conversation_media_picker_close_content_description,
             ),
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             onClick = onCloseClick,
         )
         Text(
@@ -238,7 +236,7 @@ private fun ConversationMediaReviewTopBar(
             contentDescription = stringResource(
                 id = R.string.conversation_media_picker_add_more_content_description,
             ),
-            imageVector = Icons.Rounded.AddAPhoto,
+            imageVector = PlaitVector.AddPhoto,
             onClick = onAddMoreClick,
         )
     }

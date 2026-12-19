@@ -5,9 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import app.plait.design.PlaitVector
 import coil3.compose.AsyncImage
 import com.android.messaging.sms.MmsSmsUtils
 
@@ -73,7 +71,7 @@ internal fun ParticipantAvatar(
         when {
             isSelected -> {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = PlaitVector.Check,
                     contentDescription = null,
                     modifier = Modifier.size(fallbackSize),
                     tint = fallbackColors.content,
@@ -124,7 +122,7 @@ internal fun ParticipantAvatar(
     modifier: Modifier = Modifier,
     colorSeedCode: String? = null,
     fallbackSize: Dp = size / 2,
-    fallbackIcon: ImageVector = Icons.Default.Person,
+    fallbackIcon: ImageVector = PlaitVector.Person,
     shape: Shape = CircleShape,
     isSelected: Boolean = false,
 ) {

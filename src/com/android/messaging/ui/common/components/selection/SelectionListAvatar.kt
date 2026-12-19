@@ -11,8 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -20,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
 
 @Composable
@@ -29,7 +28,7 @@ internal fun SelectionListAvatar(
     colorSeedCode: String?,
     isSelected: Boolean,
     modifier: Modifier = Modifier,
-    fallbackIcon: ImageVector = Icons.Default.Person,
+    fallbackIcon: ImageVector = PlaitVector.Person,
     size: Dp = SelectionListItemTokens.avatarSize,
 ) {
     val avatarScale by rememberSelectionListAvatarScale(isSelected = isSelected)

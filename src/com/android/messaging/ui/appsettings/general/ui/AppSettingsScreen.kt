@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -13,11 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.SettingsGroupScope
 import com.android.messaging.R
 import com.android.messaging.ui.appsettings.common.SettingsCategoryHeader
 import com.android.messaging.ui.appsettings.common.SettingsClickableItem
 import com.android.messaging.ui.appsettings.common.SettingsSwitchItem
 import com.android.messaging.ui.appsettings.common.SettingsTopAppBar
+import com.android.messaging.ui.appsettings.common.settingsGroup
 import com.android.messaging.ui.appsettings.general.model.AppSettingsAction as Action
 import com.android.messaging.ui.appsettings.general.model.AppSettingsUiState
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -55,14 +55,16 @@ internal fun AppSettingsScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = contentPadding,
         ) {
-            coreSettingsItems(
-                appSettings = appSettings,
-                onAction = onAction,
-                onPrivacyClick = onPrivacyClick,
-            )
+            settingsGroup(key = "core_settings") {
+                coreSettingsItems(
+                    appSettings = appSettings,
+                    onAction = onAction,
+                    onPrivacyClick = onPrivacyClick,
+                )
 
-            if (isTopLevel && hasAdvancedSettings) {
-                advancedSettingsItem(onAdvancedClick)
+                if (isTopLevel && hasAdvancedSettings) {
+                    advancedSettingsItem(onAdvancedClick)
+                }
             }
 
             debugSettingsItems(
@@ -70,17 +72,19 @@ internal fun AppSettingsScreen(
                 onAction = onAction,
             )
 
-            licenseSettingsItems(onAction)
+            settingsGroup(key = "license_settings") {
+                licenseSettingsItems(onAction)
+            }
         }
     }
 }
 
-private fun LazyListScope.coreSettingsItems(
+private fun SettingsGroupScope.coreSettingsItems(
     appSettings: AppSettingsUiState,
     onAction: (Action) -> Unit,
     onPrivacyClick: () -> Unit,
 ) {
-    item(key = "default_sms_app") {
+    row {
         SettingsClickableItem(
             title = stringResource(R.string.sms_disabled_pref_title),
             summary = appSettings.defaultSmsAppLabel,
@@ -90,7 +94,7 @@ private fun LazyListScope.coreSettingsItems(
         )
     }
 
-    item(key = "notifications") {
+    row {
         SettingsClickableItem(
             title = stringResource(R.string.notifications_enabled_conversation_pref_title),
             onClick = {
@@ -99,7 +103,7 @@ private fun LazyListScope.coreSettingsItems(
         )
     }
 
-    item(key = "send_sound") {
+    row {
         SettingsSwitchItem(
             title = stringResource(R.string.send_sound_pref_title),
             checked = appSettings.sendSoundEnabled,
@@ -109,7 +113,7 @@ private fun LazyListScope.coreSettingsItems(
         )
     }
 
-    item(key = "in_conversation_sound") {
+    row {
         SettingsSwitchItem(
             title = stringResource(R.string.in_conversation_sound_pref_title),
             summary = stringResource(R.string.in_conversation_sound_pref_summary),
@@ -120,7 +124,7 @@ private fun LazyListScope.coreSettingsItems(
         )
     }
 
-    item(key = "privacy") {
+    row {
         SettingsClickableItem(
             title = stringResource(R.string.privacy_settings_activity_title),
             onClick = onPrivacyClick,
@@ -128,8 +132,8 @@ private fun LazyListScope.coreSettingsItems(
     }
 }
 
-private fun LazyListScope.advancedSettingsItem(onAdvancedClick: () -> Unit) {
-    item(key = "advanced_settings") {
+private fun SettingsGroupScope.advancedSettingsItem(onAdvancedClick: () -> Unit) {
+    row {
         SettingsClickableItem(
             title = stringResource(R.string.advanced_settings),
             onClick = onAdvancedClick,
@@ -143,43 +147,39 @@ private fun LazyListScope.debugSettingsItems(
 ) {
     if (!appSettings.isDebugEnabled) return
 
-    item(key = "debug_divider") {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-    }
     item(key = "debug_category_header") {
         SettingsCategoryHeader(
             title = stringResource(R.string.debug_category_pref_title),
         )
     }
-    item(key = "dump_sms") {
-        SettingsSwitchItem(
-            title = stringResource(R.string.dump_sms_pref_title),
-            summary = stringResource(R.string.dump_sms_pref_summary),
-            checked = appSettings.dumpSmsEnabled,
-            onCheckedChange = {
-                onAction(Action.DumpSmsChanged(it))
-            },
-        )
-    }
-    item(key = "dump_mms") {
-        SettingsSwitchItem(
-            title = stringResource(R.string.dump_mms_pref_title),
-            summary = stringResource(R.string.dump_mms_pref_summary),
-            checked = appSettings.dumpMmsEnabled,
-            onCheckedChange = {
-                onAction(Action.DumpMmsChanged(it))
-            },
-        )
+    settingsGroup(key = "debug_settings") {
+        row {
+            SettingsSwitchItem(
+                title = stringResource(R.string.dump_sms_pref_title),
+                summary = stringResource(R.string.dump_sms_pref_summary),
+                checked = appSettings.dumpSmsEnabled,
+                onCheckedChange = {
+                    onAction(Action.DumpSmsChanged(it))
+                },
+            )
+        }
+        row {
+            SettingsSwitchItem(
+                title = stringResource(R.string.dump_mms_pref_title),
+                summary = stringResource(R.string.dump_mms_pref_summary),
+                checked = appSettings.dumpMmsEnabled,
+                onCheckedChange = {
+                    onAction(Action.DumpMmsChanged(it))
+                },
+            )
+        }
     }
 }
 
-private fun LazyListScope.licenseSettingsItems(
+private fun SettingsGroupScope.licenseSettingsItems(
     onAction: (Action) -> Unit,
 ) {
-    item(key = "licenses_divider") {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-    }
-    item(key = "licenses") {
+    row {
         SettingsClickableItem(
             title = stringResource(R.string.menu_license),
             onClick = {

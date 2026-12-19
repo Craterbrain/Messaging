@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -21,6 +19,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.conversation.messages.model.attachment.ConversationInlineAttachment
 import com.android.messaging.ui.conversation.preview.previewInlineFileAttachment
 import com.android.messaging.ui.core.MessagingPreviewColumn
@@ -102,7 +101,7 @@ private fun ConversationGenericInlineAttachmentContent(
 @Composable
 private fun ConversationFileInlineAttachmentIcon() {
     Icon(
-        imageVector = Icons.Rounded.Description,
+        imageVector = PlaitVector.Document,
         contentDescription = null,
     )
 }

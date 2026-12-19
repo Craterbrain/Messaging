@@ -11,12 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ParticipantId
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
@@ -80,9 +75,9 @@ internal fun ConversationHeader(
                     scaleY = scale
                 },
             fallbackIcon = when {
-                isBlocked -> Icons.Default.Block
-                participant == null -> Icons.Default.Group
-                else -> Icons.Default.Person
+                isBlocked -> PlaitVector.Block
+                participant == null -> PlaitVector.People
+                else -> PlaitVector.Person
             },
             fallbackSize = 64.dp,
             fallbackLabel = participantAvatarLabel(
@@ -161,7 +156,7 @@ internal fun ParticipantItem(
 ) {
     var showQuickActions by remember { mutableStateOf(false) }
     val isBlocked = participant.isBlocked
-    val fallbackIcon = if (isBlocked) Icons.Default.Block else Icons.Default.Person
+    val fallbackIcon = if (isBlocked) PlaitVector.Block else PlaitVector.Person
     val avatarUri = participant.avatarUri.takeUnless { isBlocked }
     val dismissPopup = { showQuickActions = false }
     val fallbackLabel = participantAvatarLabel(
@@ -437,7 +432,7 @@ private fun ParticipantInfo(
 private fun ParticipantInfoButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(
-            imageVector = Icons.Default.Info,
+            imageVector = PlaitVector.Info,
             contentDescription = stringResource(R.string.action_contact_info),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -473,7 +468,7 @@ private fun ConversationHeaderPreview() {
 private fun ConversationSettingsItemPreview() {
     MessagingPreviewColumn {
         ConversationSettingsItem(
-            icon = Icons.Default.Notifications,
+            icon = PlaitVector.Notifications,
             title = "Notifications",
             onClick = {},
         )

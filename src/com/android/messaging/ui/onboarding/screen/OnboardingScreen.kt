@@ -16,15 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,6 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plait.design.PlaitVector
+import app.plait.design.m3.Button
+import app.plait.design.m3.TextButton
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.horizontalSlideContentTransform
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -181,7 +180,7 @@ private fun OnboardingStepContent(
 @Composable
 private fun SmsWarningStep() {
     Icon(
-        imageVector = Icons.Rounded.Warning,
+        imageVector = PlaitVector.Warning,
         contentDescription = null,
         modifier = Modifier
             .size(HeroIconSize)

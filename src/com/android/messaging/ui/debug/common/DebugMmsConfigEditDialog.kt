@@ -2,10 +2,7 @@ package com.android.messaging.ui.debug.common
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,6 +11,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import app.plait.design.m3.AlertDialog
+import app.plait.design.m3.OutlinedTextField
+import app.plait.design.m3.TextButton
 import com.android.messaging.ui.debug.screen.model.MmsConfigItemUiState
 
 @Composable

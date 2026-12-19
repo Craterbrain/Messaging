@@ -25,8 +25,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -38,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.core.MessagingPreviewColumn
 
 private val MESSAGE_SELECTION_INDICATOR_SIZE = 22.dp
@@ -142,7 +141,7 @@ private fun ConversationMessageSelectionIndicatorContent(
                         scaleX = checkmarkScale
                         scaleY = checkmarkScale
                     },
-                imageVector = Icons.Rounded.Check,
+                imageVector = PlaitVector.Check,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimary,
             )

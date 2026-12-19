@@ -13,8 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -22,7 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +33,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TextButton
 import com.android.messaging.R
 import com.android.messaging.data.conversationsettings.model.SnoozeOption
 import com.android.messaging.ui.core.MessagingPreviewTheme
@@ -95,7 +94,7 @@ internal fun SnoozeChatDialog(
 @Composable
 private fun SnoozeChatDialogHeader(count: Int) {
     Icon(
-        imageVector = Icons.Default.Snooze,
+        imageVector = PlaitVector.Snooze,
         contentDescription = stringResource(R.string.snooze_chat_setting_title),
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier

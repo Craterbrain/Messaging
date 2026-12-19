@@ -1,11 +1,11 @@
 package com.android.messaging.ui.conversationsettings.screen
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.m3.AlertDialog
+import app.plait.design.m3.TextButton
 import com.android.messaging.R
 import com.android.messaging.ui.common.components.SnoozeChatDialog
 import com.android.messaging.ui.common.text.asLtrText

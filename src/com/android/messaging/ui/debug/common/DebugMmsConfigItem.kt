@@ -3,7 +3,6 @@ package com.android.messaging.ui.debug.common
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import app.plait.design.m3.Switch
 import com.android.messaging.R
 import com.android.messaging.ui.core.MessagingPreviewColumn
 import com.android.messaging.ui.debug.screen.model.MmsConfigItemUiState

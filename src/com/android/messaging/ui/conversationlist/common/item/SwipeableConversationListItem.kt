@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.MarkChatRead
-import androidx.compose.material.icons.filled.MarkChatUnread
-import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -49,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.R
 import com.android.messaging.data.conversation.model.ConversationId
 import com.android.messaging.ui.conversationlist.common.support.AppearanceAnimationToken
@@ -59,7 +55,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
-private val SwipeBackgroundShape = RoundedCornerShape(percent = 50)
+private val SwipeBackgroundShape = RoundedCornerShape(size = 14.dp)
 
 private val SwipeBackgroundOuterHorizontalPadding = 8.dp
 
@@ -533,11 +529,11 @@ private fun swipeBackgroundIcon(
     isUnread: Boolean,
 ): ImageVector {
     return when (background) {
-        ConversationSwipeKind.Archive -> Icons.Filled.Archive
-        ConversationSwipeKind.Unarchive -> Icons.Filled.Unarchive
+        ConversationSwipeKind.Archive -> PlaitVector.Archive
+        ConversationSwipeKind.Unarchive -> PlaitVector.Unarchive
         ConversationSwipeKind.ToggleRead -> when {
-            isUnread -> Icons.Filled.MarkChatRead
-            else -> Icons.Filled.MarkChatUnread
+            isUnread -> PlaitVector.ChatRead
+            else -> PlaitVector.ChatUnread
         }
     }
 }

@@ -1,12 +1,7 @@
 package com.android.messaging.ui.blockedparticipants.common
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -14,6 +9,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import app.plait.design.PlaitVector
+import app.plait.design.m3.TileIconButton
 import com.android.messaging.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,18 +41,18 @@ internal fun BlockedParticipantsTopAppBar(
         },
         navigationIcon = {
             if (isSelectionMode) {
-                IconButton(onClick = onClearSelectionClick) {
+                TileIconButton(onClick = onClearSelectionClick) {
                     Icon(
-                        imageVector = Icons.Outlined.Close,
+                        imageVector = PlaitVector.Close,
                         contentDescription = stringResource(
                             R.string.blocked_contacts_clear_selection_content_description,
                         ),
                     )
                 }
             } else {
-                IconButton(onClick = onNavigateBack) {
+                TileIconButton(onClick = onNavigateBack) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = PlaitVector.Back,
                         contentDescription = stringResource(R.string.back),
                     )
                 }
@@ -63,9 +60,9 @@ internal fun BlockedParticipantsTopAppBar(
         },
         actions = {
             if (isSelectionMode) {
-                IconButton(onClick = onDeleteClick) {
+                TileIconButton(onClick = onDeleteClick) {
                     Icon(
-                        imageVector = Icons.Outlined.Delete,
+                        imageVector = PlaitVector.Delete,
                         contentDescription = stringResource(R.string.action_delete),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )

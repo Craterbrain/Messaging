@@ -5,8 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -22,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import app.plait.design.PlaitVector
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.delay
 
@@ -181,7 +180,7 @@ internal fun MediaReviewDeleteChip(
     ) {
         Icon(
             modifier = Modifier.size(size = MediaReviewDeleteChipIconSize),
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             contentDescription = contentDescription,
         )
     }

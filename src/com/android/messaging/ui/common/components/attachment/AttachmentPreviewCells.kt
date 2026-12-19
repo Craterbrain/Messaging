@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -27,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.participant.ParticipantAvatarImage
 
 internal val AttachmentPreviewCardHeight = 88.dp
@@ -95,7 +94,7 @@ internal fun AudioAttachmentCell(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Rounded.PlayArrow,
+                imageVector = PlaitVector.Play,
                 contentDescription = null,
                 modifier = Modifier
                     .size(size = 40.dp)
@@ -208,7 +207,7 @@ private fun BoxScope.VideoAttachmentOverlay() {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = Icons.Rounded.PlayArrow,
+            imageVector = PlaitVector.Play,
             contentDescription = null,
             modifier = Modifier.size(size = 28.dp),
             tint = MaterialTheme.colorScheme.onPrimary,

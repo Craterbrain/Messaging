@@ -19,12 +19,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,6 +37,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
+import app.plait.design.m3.DropdownMenu
 import com.android.messaging.R
 import com.android.messaging.data.media.model.PhotoViewerItem
 import com.android.messaging.ui.common.components.mediapreview.mediaOverlayContentColor
@@ -121,7 +117,7 @@ private fun PhotoViewerTopBarContent(
         PhotoViewerTopIconButton(
             modifier = Modifier.testTag(tag = PHOTO_VIEWER_CLOSE_BUTTON_TEST_TAG),
             contentDescription = stringResource(id = R.string.action_close),
-            imageVector = Icons.Rounded.Close,
+            imageVector = PlaitVector.Close,
             tint = contentColor,
             onClick = onCloseClick,
         )
@@ -139,7 +135,7 @@ private fun PhotoViewerTopBarContent(
             modifier = Modifier.testTag(tag = PHOTO_VIEWER_SAVE_BUTTON_TEST_TAG),
             contentDescription = stringResource(id = R.string.save),
             enabled = actionsEnabled,
-            imageVector = Icons.Rounded.FileDownload,
+            imageVector = PlaitVector.Download,
             tint = contentColor,
             onClick = onSaveClick,
         )
@@ -147,7 +143,7 @@ private fun PhotoViewerTopBarContent(
             modifier = Modifier.testTag(tag = PHOTO_VIEWER_SHARE_BUTTON_TEST_TAG),
             contentDescription = stringResource(id = R.string.action_share),
             enabled = actionsEnabled,
-            imageVector = Icons.Rounded.Share,
+            imageVector = PlaitVector.Share,
             tint = contentColor,
             onClick = onShareClick,
         )
@@ -231,7 +227,7 @@ private fun PhotoViewerOverflowMenu(
             modifier = Modifier
                 .testTag(tag = PHOTO_VIEWER_OVERFLOW_BUTTON_TEST_TAG),
             contentDescription = stringResource(id = R.string.more_options),
-            imageVector = Icons.Rounded.MoreVert,
+            imageVector = PlaitVector.MoreVert,
             tint = contentColor,
             onClick = {
                 isExpanded = true

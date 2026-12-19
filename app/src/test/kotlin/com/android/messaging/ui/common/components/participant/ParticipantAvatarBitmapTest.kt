@@ -107,9 +107,9 @@ class ParticipantAvatarBitmapTest {
     }
 
     private fun seededFallbackColors(isDarkTheme: Boolean): ParticipantAvatarFallbackColors {
-        return participantAvatarFallbackColors(
+        return participantAvatarToneColors(
             colorSeedCode = NORMALIZED_DESTINATION,
-            isDarkTheme = isDarkTheme,
+            colorScheme = appColorScheme(context = context, isDarkTheme = isDarkTheme),
         )
     }
 

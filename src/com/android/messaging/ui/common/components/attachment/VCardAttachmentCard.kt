@@ -5,9 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.plait.design.PlaitVector
 import com.android.messaging.ui.common.components.participant.ParticipantAvatar
 import com.android.messaging.ui.common.components.participant.ParticipantAvatarImage
 import com.android.messaging.ui.common.components.participant.participantAvatarLabel
@@ -88,7 +86,7 @@ private fun VCardAttachmentLeadingVisual(
             ParticipantAvatar(
                 avatarImage = avatarImage,
                 fallbackSize = VCARD_AVATAR_ICON_SIZE,
-                fallbackIcon = Icons.Rounded.Person,
+                fallbackIcon = PlaitVector.Person,
                 fallbackLabel = participantAvatarLabel(
                     source = displayName,
                 ),
@@ -107,7 +105,7 @@ private fun VCardAttachmentLeadingVisual(
             ) {
                 Icon(
                     modifier = Modifier.size(size = VCARD_AVATAR_ICON_SIZE),
-                    imageVector = Icons.Rounded.Place,
+                    imageVector = PlaitVector.Location,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
