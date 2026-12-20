@@ -11,6 +11,8 @@
     <string name="plait_attach_location_failed">Couldn\'t get your location. Turn on location and try again.</string>
     <string name="plait_attach_location_denied">Location permission is needed to send your location.</string>
     <string name="plait_attach_note_failed">Couldn\'t read that note.</string>
+    <string name="plait_return_reply_sent">Reply sent</string>
+    <string name="plait_return_to_previous_app">Return to previous app</string>
     <string name="plait_schedule_title">Schedule send</string>
     <string name="plait_schedule_text_only">Write a message without attachments to schedule it.</string>
     <string name="plait_schedule_unavailable">Set Messages as the default SMS app and check your SIM before scheduling.</string>

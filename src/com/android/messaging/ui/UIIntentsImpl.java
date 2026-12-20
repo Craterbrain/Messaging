@@ -211,6 +211,8 @@ public class UIIntentsImpl extends UIIntents {
                 false /* withCustomTransition */);
         // Ensure that the platform doesn't reuse PendingIntents across conversations
         intent.setData(MessagingContentProvider.buildConversationMetadataUri(conversationId));
+        // Only notification callers use this PendingIntent; it marks the launch origin.
+        intent.setAction(ACTION_NOTIFICATION_REPLY);
         return getPendingIntentWithParentStack(context, intent, 0);
     }
 

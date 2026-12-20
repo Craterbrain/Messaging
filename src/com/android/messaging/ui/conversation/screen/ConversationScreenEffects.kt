@@ -50,6 +50,7 @@ internal fun ConversationScreenEffects(
     onNavigateToVCardDetail: (uri: String) -> Unit,
     onNavigateToPhotoViewer: (PhotoViewerLaunchRequest) -> Unit,
     onNavigateToAddContact: (AddContactRequest) -> Unit,
+    onEachDraftSent: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -71,7 +72,10 @@ internal fun ConversationScreenEffects(
             onNavigateToVCardDetail = onNavigateToVCardDetail,
             onNavigateToPhotoViewer = onNavigateToPhotoViewer,
             onNavigateToAddContact = onNavigateToAddContact,
-            onDraftSent = { draftSentTick.intValue++ },
+            onDraftSent = {
+                draftSentTick.intValue++
+                onEachDraftSent()
+            },
         )
     }
 

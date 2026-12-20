@@ -38,6 +38,11 @@ public abstract class UIIntents {
     // Intent extras
     public static final String UI_INTENT_EXTRA_CONVERSATION_ID = "conversation_id";
 
+    // Set only on the immutable notification content PendingIntent. MainActivity honors it only
+    // for intents addressed to its own (non-exported) component.
+    public static final String ACTION_NOTIFICATION_REPLY = "com.android.messaging.action.NOTIFICATION_REPLY";
+    public static final String EXTRA_RETURN_AVAILABLE = "com.android.messaging.extra.RETURN_AVAILABLE";
+
     // Sending draft data (from share intent / message forwarding) to the ConversationActivity.
     public static final String UI_INTENT_EXTRA_DRAFT_DATA = "draft_data";
 

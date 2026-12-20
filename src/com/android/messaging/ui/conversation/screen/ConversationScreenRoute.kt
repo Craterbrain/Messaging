@@ -31,6 +31,8 @@ import com.android.messaging.ui.conversation.mediapicker.ConversationMediaPicker
 import com.android.messaging.ui.conversation.mediapicker.ConversationMediaPickerState
 import com.android.messaging.ui.conversation.mediapicker.RefreshConversationMediaPickerPermissionsEffect
 import com.android.messaging.ui.conversation.mediapicker.model.ConversationMediaPickerPermissionState
+import com.android.messaging.ui.conversation.returnapp.LocalReturnToPreviousApp
+import com.android.messaging.ui.conversation.returnapp.ReturnToPreviousAppOffer
 import com.android.messaging.ui.conversation.screen.model.ConversationMediaPickerOverlayUiState
 import com.android.messaging.ui.conversation.screen.model.ConversationPendingLaunchPayload
 import com.android.messaging.ui.conversation.screen.model.ConversationScreenNavEvent
@@ -157,6 +159,8 @@ internal fun ConversationScreenRouteEffects(
         )
     }
 
+    val returnToPreviousApp = LocalReturnToPreviousApp.current
+
     ConversationScreenEffects(
         screenModel = screenModel,
         snackbarHostState = snackbarHostState,
@@ -164,7 +168,19 @@ internal fun ConversationScreenRouteEffects(
         onNavigateToVCardDetail = onNavigateToVCardDetail,
         onNavigateToPhotoViewer = onNavigateToPhotoViewer,
         onNavigateToAddContact = onNavigateToAddContact,
+        onEachDraftSent = {
+            if (conversationId != null) {
+                returnToPreviousApp?.onDraftSent(conversationId)
+            }
+        },
     )
+
+    if (conversationId != null) {
+        ReturnToPreviousAppOffer(
+            conversationId = conversationId,
+            snackbarHostState = snackbarHostState,
+        )
+    }
 }
 
 @Composable
