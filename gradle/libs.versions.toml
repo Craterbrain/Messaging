@@ -1,6 +1,6 @@
 [versions]
 agp = "9.5.3"
-detekt = "2.0.0-alpha.7"
+detekt = "2.0.0-alpha.8"
 hilt = "2.61"
 jacoco = "0.8.16"
 kotlin = "2.5.0"
@@ -9,13 +9,13 @@ ksp = "2.3.16"
 
 #noinspection UnusedVersionCatalogEntry
 ktlint = "1.8.0"
-ktlint-gradle = "14.2.0"
+ktlint-gradle = "15.0.1"
 
 activity-compose = "1.13.1"
 appcompat = "1.8.0"
 androidx-hilt = "1.4.0"
 camerax = "1.7.0"
-coil = "3.6.3"
+coil = "3.7.0"
 compose-bom = "2026.12.00"
 coroutines = "1.11.0"
 glide = "5.0.10"

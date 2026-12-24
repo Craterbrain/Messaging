@@ -48,9 +48,9 @@ dependencies {
 
     constraints {
         implementation("androidx.annotation:annotation:1.11.0")
-        implementation("androidx.annotation:annotation-experimental:1.5.1")
-        implementation("androidx.navigationevent:navigationevent:1.1.1")
-        implementation("androidx.navigationevent:navigationevent-compose:1.1.1")
+        implementation("androidx.annotation:annotation-experimental:1.6.0")
+        implementation("androidx.navigationevent:navigationevent:1.2.0")
+        implementation("androidx.navigationevent:navigationevent-compose:1.2.0")
         implementation("androidx.fragment:fragment:1.9.2")
         implementation("androidx.profileinstaller:profileinstaller:1.4.1")
         implementation("androidx.tracing:tracing:2.0.5")
